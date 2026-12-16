@@ -1,0 +1,4 @@
+appliance,best_datasets,w30_pct,med_mape_pct,mae_kwh,n_houses,n_months
+FRIDGE,DEDDIAG+UKDALE,90.2,9.2,2.4121,12,234
+WASHING_MACHINE,DEDDIAG,76.2,14.7,1.5359,5,119
+WATER_HEATER,PLEGMA,77.3,19.2,3.3272,12,156

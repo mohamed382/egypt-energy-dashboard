@@ -1,0 +1,5 @@
+appliance,houses,weeks,mean_kwh_week
+AC,11,449,6.85
+WATER_HEATER,12,484,10.081
+FRIDGE,13,515,6.477
+WASHING_MACHINE,13,515,1.549

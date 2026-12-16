@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع التخرج — نظام التوصيات الذكية لترشيد الطاقة</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+  :root {
+    --emerald: #103B31;
+    --emerald-mid: #1a5c4a;
+    --yellow: #FEDD2B;
+    --white: #ffffff;
+    --dark: #0a1f1a;
+    --gray: #8a9e98;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    width:100%; height:100%;
+    overflow:hidden;
+    font-family:'Cairo','Tajawal',sans-serif;
+    background:var(--dark);
+    direction:rtl;
+  }
+
+  .deck { width:100vw; height:100vh; position:relative; }
+
+  .slide {
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.65s ease;
+    overflow:hidden;
+  }
+  .slide.active { opacity:1; pointer-events:all; }
+
+
+
+  .progress-bar { position:fixed; top:0; left:0; height:2px; background:var(--yellow); transition:width .5s ease; z-index:9999; box-shadow:0 0 8px var(--yellow); }
+
+  .logo-area { position:fixed; top:1.4rem; right:1.8rem; z-index:999; display:flex; align-items:center; gap:.6rem; opacity:.7; }
+  .logo-circle { width:34px; height:34px; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; color:var(--emerald); font-weight:900; font-size:.75rem; }
+  /* استبدل الـ div ده بـ <img src="YOUR_LOGO.png" style="height:34px;"> */
+  .logo-text { font-size:.65rem; color:rgba(255,255,255,.35); line-height:1.3; }
+
+  .hint { display:none; }
+
+  /* tag pill shared */
+  .tag { display:inline-block; background:rgba(254,221,43,.1); border:1px solid rgba(254,221,43,.3); color:var(--yellow); font-size:.72rem; padding:.3rem .9rem; border-radius:2rem; letter-spacing:.12em; margin-bottom:1.1rem; }
+
+  /* ════════════════════════════
+     SLIDE 01 — CONTEXT
+  ════════════════════════════ */
+  #s1 { background:var(--emerald); }
+  #s1 canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s1 .content { position:relative; z-index:10; text-align:center; padding:2rem; max-width:820px; display:flex; flex-direction:column; align-items:center; }
+  #s1 .eyebrow { font-size:.75rem; letter-spacing:.28em; color:var(--yellow); margin-bottom:1.8rem; opacity:1; font-weight:800; }
+  #s1 canvas.meter { display:block; margin:0 auto 2rem; }
+  #s1 .headline { font-size:clamp(2rem,4.5vw,3.6rem); font-weight:900; color:#fff; line-height:1.3; margin-bottom:1.2rem; }
+  #s1 .headline span { color:var(--yellow); }
+  #s1 .sub { font-size:1.05rem; color:rgba(255,255,255,.85); font-weight:700; }
+
+  /* ════════════════════════════
+     SLIDE 02 — PROBLEM
+  ════════════════════════════ */
+  #s2 { background:#080f0d; }
+  #s2 canvas.bg { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  #s2 .layout { position:relative; z-index:10; display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; width:90%; max-width:1100px; align-items:center; }
+  #s2 .title { font-size:clamp(1.5rem,2.8vw,2.3rem); font-weight:800; color:#fff; line-height:1.3; margin-bottom:.5rem; }
+  #s2 .title span { color:var(--yellow); }
+  #s2 .subtitle { font-size:.95rem; color:rgba(255,255,255,.85); font-weight:700; line-height:1.7; margin-bottom:1.2rem; }
+  #s2 .source-line { font-size:.68rem; color:rgba(255,255,255,.5); margin-top:1.2rem; line-height:1.9; font-weight:600; }
+  .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .stat-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:12px; padding:.9rem 1.1rem; position:relative; overflow:hidden; transition:border-color .3s; }
+  .stat-card:hover { border-color:rgba(254,221,43,.2); }
+  .stat-card .bar { position:absolute; top:0; right:0; width:3px; height:100%; background:var(--yellow); opacity:.55; }
+  .stat-card .num { font-size:clamp(1.5rem,2.8vw,2.1rem); font-weight:900; color:var(--yellow); line-height:1; margin-bottom:.25rem; }
+  .stat-card .lbl { font-size:.82rem; color:rgba(255,255,255,.85); line-height:1.4; font-weight:700; }
+  .stat-card .ico { font-size:1.1rem; margin-bottom:.35rem; display:block; }
+  #s2 .right-col { display:flex; align-items:center; justify-content:center; }
+  #s2 .chart-box { width:100%; max-width:420px; height:min(75vh,520px); border-radius:14px; overflow:hidden; border:1px solid rgba(254,221,43,.1); background:rgba(255,255,255,.02); display:flex; flex-direction:column; }
+
+  /* ════════════════════════════
+     SLIDE 03A — SOLUTION HOOK
+  ════════════════════════════ */
+  #s3a { background:var(--emerald); }
+  #s3a canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s3a .content { position:relative; z-index:10; text-align:center; max-width:680px; padding:2rem; display:flex; flex-direction:column; align-items:center; }
+  #s3a .big-q { font-size:clamp(1rem,1.8vw,1.3rem); color:rgba(255,255,255,.85); margin-bottom:.8rem; font-weight:700; }
+  #s3a .answer { font-size:clamp(2rem,4.5vw,3.4rem); font-weight:900; color:#fff; line-height:1.25; margin-bottom:2rem; }
+  #s3a .answer span { color:var(--yellow); }
+  #s3a .bulb-wrap { width:240px; height:240px; border-radius:50%; overflow:hidden; border:2px solid rgba(254,221,43,.25); }
+
+  /* ════════════════════════════
+     SLIDE 03B — HOW IT WORKS
+  ════════════════════════════ */
+  #s3b { background:#0c1f19; }
+  #s3b .layout { display:grid; grid-template-columns:1fr 1fr; gap:2rem; width:92%; max-width:1100px; align-items:stretch; }
+  #s3b .title { font-size:clamp(1.4rem,2.4vw,2rem); font-weight:800; color:#fff; margin-bottom:1.2rem; line-height:1.3; }
+  .steps { display:flex; flex-direction:column; gap:.6rem; }
+  .step { display:flex; align-items:flex-start; gap:.9rem; padding:.85rem 1rem; background:rgba(255,255,255,.03); border-radius:10px; border:1px solid rgba(255,255,255,.05); transition:all .25s; }
+  .step:hover { background:rgba(254,221,43,.05); border-color:rgba(254,221,43,.14); }
+  .step-num { min-width:30px; height:30px; border-radius:50%; background:var(--yellow); color:var(--emerald); display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:900; flex-shrink:0; }
+  .step-text strong { display:block; font-size:1.05rem; color:#fff; font-weight:900; margin-bottom:.15rem; }
+  .step-text span { font-size:.92rem; color:rgba(255,255,255,.88); font-weight:700; line-height:1.5; }
+  #s3b .dash-box { border-radius:14px; overflow:hidden; border:1px solid rgba(254,221,43,.1); background:#0a1a14; position:relative; height:min(78vh,520px); width:100%; display:flex; flex-direction:column; }
+  #s3b .dash-note { position:absolute; bottom:.7rem; left:0; right:0; text-align:center; font-size:.72rem; color:rgba(255,255,255,.6); font-weight:700; }
+
+  /* ════════════════════════════
+     SLIDE 04 — BENEFITS
+  ════════════════════════════ */
+  #s4 { background:#070e0c; }
+  #s4 canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s4 .layout { position:relative; z-index:10; width:90%; max-width:1060px; }
+  #s4 .top { text-align:center; margin-bottom:2rem; }
+  #s4 .main-title { font-size:clamp(1.6rem,3vw,2.5rem); font-weight:900; color:#fff; }
+  #s4 .main-title span { color:var(--yellow); }
+  #s4 .grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+  .ben-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:1.3rem 1.5rem; transition:all .3s; }
+  .ben-card:hover { border-color:rgba(254,221,43,.2); background:rgba(254,221,43,.03); }
+  .ben-card .head { display:flex; align-items:center; gap:.7rem; margin-bottom:.8rem; }
+  .ben-card .ico { font-size:1.6rem; }
+  .ben-card .htxt { font-size:1rem; font-weight:700; color:#fff; }
+  .ben-card .body { font-size:.92rem; color:rgba(255,255,255,.88); line-height:1.7; font-weight:700; }
+  .ben-card .accent { color:var(--yellow); font-weight:700; }
+  .ben-wide { grid-column:1/-1; }
+  .text-only { font-weight:800; font-size:1rem; color:#f5f0e0; }
+  .text-only-small { font-size:.9rem; color:#f5f0e0; font-weight:800; }
+  
+  /* ════════════════════════════
+     SLIDE 05 — COMPETITORS
+  ════════════════════════════ */
+  #s5 { background:#080f0d; }
+  #s5 canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s5 .layout { position:relative; z-index:10; width:90%; max-width:1060px; }
+  #s5 .top { text-align:center; margin-bottom:1.8rem; }
+  #s5 .main-title { font-size:clamp(1.5rem,2.8vw,2.3rem); font-weight:900; color:#fff; }
+  #s5 .main-title span { color:var(--yellow); }
+  .comp-table { width:100%; border-collapse:collapse; }
+  .comp-table th { font-size:.82rem; color:rgba(255,255,255,.75); font-weight:800; padding:.6rem 1rem; text-align:right; border-bottom:1px solid rgba(255,255,255,.1); }
+  .comp-table td { padding:.85rem 1rem; font-size:.9rem; color:rgba(255,255,255,.9); border-bottom:1px solid rgba(255,255,255,.06); vertical-align:top; line-height:1.5; text-align:right; font-weight:700; }
+  .comp-table tr.us-row td { background:rgba(254,221,43,.06); color:#fff; border-right:3px solid var(--yellow); }
+  .comp-table .num-cell { font-size:1rem; font-weight:700; color:var(--yellow); white-space:nowrap; }
+  .comp-table .green { color:#6fcf97; }
+  .comp-table .red { color:#eb5757; }
+  #s5 .our-edge { margin-top:1.2rem; background:rgba(254,221,43,.08); border:1px solid rgba(254,221,43,.25); border-radius:12px; padding:.9rem 1.4rem; display:flex; gap:2rem; align-items:center; flex-wrap:wrap; }
+  #s5 .our-edge .e-item { font-size:.88rem; color:#fff; display:flex; align-items:center; gap:.4rem; font-weight:800; }
+  #s5 .our-edge .e-item::before { content:"✅"; font-size:.9rem; }
+
+  /* ════════════════════════════
+     SLIDE 06 — THE ASK
+  ════════════════════════════ */
+  #s6 { background:#070e0c; }
+  #s6 canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s6 .layout { position:relative; z-index:10; width:90%; max-width:900px; }
+  #s6 .top { text-align:center; margin-bottom:2rem; }
+  #s6 .main-title { font-size:clamp(1.6rem,3vw,2.5rem); font-weight:900; color:#fff; }
+  #s6 .main-title span { color:var(--yellow); }
+  .budget-rows { display:flex; flex-direction:column; gap:.7rem; margin-bottom:1.2rem; }
+  .budget-row { display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius:10px; padding:.9rem 1.3rem; }
+  .budget-row .label { font-size:.95rem; color:rgba(255,255,255,.92); display:flex; align-items:center; gap:.5rem; font-weight:700; }
+  .budget-row .label .ico { font-size:1.1rem; }
+  .budget-row .price { font-size:1rem; font-weight:700; color:var(--yellow); white-space:nowrap; }
+  .budget-total { display:flex; justify-content:space-between; align-items:center; background:rgba(254,221,43,.1); border:1px solid rgba(254,221,43,.35); border-radius:12px; padding:1rem 1.4rem; }
+  .budget-total .label { font-size:1rem; font-weight:700; color:#fff; }
+  .budget-total .price { font-size:1.3rem; font-weight:900; color:var(--yellow); }
+  #s6 .deliverable { margin-top:1rem; font-size:.88rem; color:rgba(255,255,255,.75); text-align:center; font-weight:700; }
+
+  /* ════════════════════════════
+     SLIDE 07 — CLOSING
+  ════════════════════════════ */
+  #s7 { background:var(--emerald); }
+  #s7 canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s7 .content { position:relative; z-index:10; text-align:center; max-width:780px; padding:2rem; }
+  #s7 .pre { font-size:clamp(1rem,2vw,1.3rem); color:rgba(255,255,255,.85); font-weight:700; margin-bottom:.6rem; }
+  #s7 .big { font-size:clamp(2rem,5vw,4rem); font-weight:900; color:#fff; line-height:1.2; margin-bottom:1rem; }
+  #s7 .big span { color:var(--yellow); }
+  #s7 .tagline { font-size:clamp(.95rem,1.6vw,1.2rem); color:rgba(255,255,255,.88); line-height:1.7; font-weight:700; margin-bottom:2.5rem; }
+  #s7 .cta-bar { display:inline-flex; align-items:center; gap:.6rem; background:var(--yellow); border-radius:2rem; padding:.75rem 2rem; color:var(--emerald); font-weight:700; font-size:.95rem; }
+
+  /* ════════════════════════════
+     SLIDE 08 — TEAM
+  ════════════════════════════ */
+  #s8 { background:#060d0a; }
+  #s8 canvas.bg { position:absolute; inset:0; width:100%; height:100%; }
+  #s8 .layout { position:relative; z-index:10; width:90%; max-width:980px; }
+  #s8 .top { text-align:center; margin-bottom:2rem; }
+  #s8 .main-title { font-size:clamp(1.5rem,2.8vw,2.2rem); font-weight:900; color:#fff; }
+  #s8 .main-title span { color:var(--yellow); }
+  .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-bottom:1.5rem; }
+  .member { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:1.5rem 1rem; text-align:center; transition:all .3s; }
+  .member:hover { border-color:rgba(254,221,43,.2); }
+  .member .avatar {
+    width:80px; height:80px; border-radius:50%;
+    margin:0 auto .8rem;
+    border:2px solid rgba(254,221,43,.25);
+    overflow:hidden;
+    background:#1a3d30;
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem;
+  }
+  /* لما ترفع صور: <img src="photo.jpg" style="width:100%;height:100%;object-fit:cover;"> */
+  .member .name { font-size:.88rem; font-weight:700; color:#fff; margin-bottom:.2rem; }
+  .member .role { font-size:.78rem; color:rgba(255,255,255,.75); font-weight:700; }
+  .supervisor-box { background:rgba(254,221,43,.07); border:1px solid rgba(254,221,43,.2); border-radius:12px; padding:1rem 1.5rem; display:flex; align-items:center; justify-content:center; gap:1.5rem; }
+  .supervisor-box .sup-ico { font-size:2rem; }
+  .supervisor-box .sup-info .sup-name { font-size:.95rem; font-weight:700; color:#fff; }
+  .supervisor-box .sup-info .sup-role { font-size:.8rem; color:rgba(255,255,255,.8); font-weight:700; }
+  .univ-line { text-align:center; margin-top:1rem; font-size:.78rem; color:rgba(255,255,255,.7); font-weight:700; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="logo-area">
+  <div class="logo-circle">AI</div>
+  <!-- استبدل بـ: <img src="logo.png" style="height:34px;border-radius:50%;"> -->
+  <div class="logo-text">جامعة سوهاج<br>كلية الهندسة</div>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- ══ S1 — CONTEXT ══ -->
+<div class="slide active" id="s1">
+  <canvas class="bg" id="cv-s1-bg"></canvas>
+  <div class="content">
+    <div class="eyebrow">مشروع تخرج • كلية الهندسة • جامعة سوهاج • ٢٠٢٥–٢٠٢٦</div>
+    <canvas id="cv-meter" class="meter" width="180" height="180"></canvas>
+    <h1 class="headline">
+      كل يوم، ملايين المصريين<br>
+      بيخسروا فلوس كتيرة على الكهرباء<br>
+      <span>ومش عارفين</span>
+    </h1>
+    <p class="sub">الحل موجود — ومحتاج بس إنك تشوفه</p>
+  </div>
+</div>
+
+<!-- ══ S2 — PROBLEM ══ -->
+<div class="slide" id="s2">
+  <canvas class="bg" id="cv-s2-bg"></canvas>
+  <div class="layout">
+    <div>
+      <div class="tag">المشكلة</div>
+      <h2 class="title">الفاتورة مش بس <span>غالية</span> <br>إحنا بنحرق فلوس من غير ما نحس</h2>
+      <p class="subtitle">الكهرباء ارتفعت ٥٠٪ في ٢٠٢٤ — وبيتك بيهدر جزء كبير منها من غير ما تعرف</p>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="bar"></div><span class="ico">🏠</span><div class="num">٢٤م+</div><div class="lbl">منزل مصري بيدفع فاتورة كهرباء كل شهر</div></div>
+        <div class="stat-card"><div class="bar"></div><span class="ico">⚡</span><div class="num">٣٧٫٦٪</div><div class="lbl">من كهرباء مصر بيستهلكها المنازل (CAPMAS)</div></div>
+        <div class="stat-card"><div class="bar"></div><span class="ico">🌡️</span><div class="num">٥٠٪</div><div class="lbl">من كهرباء الصيف بتروح للتكييف وحده (UNEP)</div></div>
+        <div class="stat-card"><div class="bar"></div><span class="ico">🧟</span><div class="num">٥–١٢٪</div><div class="lbl">من فاتورتك بياكلها الأجهزة وهي "مقفولة" (IEA)</div></div>
+      </div>
+      <p class="source-line">المصادر: CAPMAS • UNEP • Lawrence Berkeley National Lab • Egyptian Streets 2026</p>
+    </div>
+    <div class="right-col">
+      <div class="chart-box">
+        <canvas id="cv-s2-chart" style="width:100%;height:100%;display:block;"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S3A — SOLUTION HOOK ══ -->
+<div class="slide" id="s3a">
+  <canvas class="bg" id="cv-s3a-bg"></canvas>
+  <div class="content">
+    <p class="big-q">وحل كل ده؟</p>
+    <h2 class="answer"><span>جهاز واحد صغير</span><br>وتطبيق على موبايلك</h2>
+    <div class="bulb-wrap">
+      <canvas id="cv-bulb" width="240" height="240"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S3B — HOW IT WORKS ══ -->
+<div class="slide" id="s3b">
+  <div class="layout">
+    <div>
+      <div class="tag">آلية العمل</div>
+      <h2 class="title">كيف يعمل النظام؟</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">١</div>
+          <div class="step-text">
+            <strong>🔌 جهاز ذكي على العداد</strong>
+            <span>بيقرأ استهلاك بيتك كل ١٠ ثواني</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">٢</div>
+          <div class="step-text">
+            <strong>☁️ إرسال للسحابة</strong>
+            <span>البيانات ترفع على AWS للتخزين والمعالجة</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">٣</div>
+          <div class="step-text">
+            <strong>🤖 نموذج ذكاء اصطناعي</strong>
+            <span>بيفصّل استهلاك كل جهاز: ثلاجة / تكييف / سخان / غسالة</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">٤</div>
+          <div class="step-text">
+            <strong>📱 داشبورد بيتك</strong>
+            <span>كل جهاز بالوات والجنيه في الوقت الفعلي</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">٥</div>
+          <div class="step-text">
+            <strong>💡 توصيات ذكية</strong>
+            <span>«قفّل التكييف ١٢ بالليل ووفّر ٨٠ جنيه الشهر ده»</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-box">
+      <!-- صور الداشبورد: <img src="dashboard.png" style="width:100%;display:block;"> -->
+      <canvas id="cv-dash" style="width:100%;flex:1;display:block;"></canvas>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ S4 — BENEFITS ══ -->
+<div class="slide" id="s4">
+  <canvas class="bg" id="cv-s4-bg"></canvas>
+  <div class="layout">
+    <div class="top">
+      <div class="tag">الفوائد</div>
+      <h2 class="main-title">توفير <span>حقيقي</span> بأرقام حقيقية</h2>
+    </div>
+    <div class="grid">
+      <div class="ben-card">
+        <div class="head"><span class="ico">📊</span><span class="htxt">تفصيلة كاملة لاستهلاكك</span></div>
+        <div class="body">
+          <span class="text-only">شوف كل جهاز في بيتك بيكلفك قد إيه — ثلاجة، تكييف، سخان، غسالة<br></span>
+          <span class="text-only-small">كل ده في لوحة تحكم واحدة، بالوات والجنيه، في الوقت الفعلي</span>
+        </div>
+      </div>
+      <div class="ben-card">
+        <div class="head"><span class="ico">💰</span><span class="htxt">توفير مالي فعلي</span></div>
+        <div class="body">
+         <span class="text-only">اتباع التوصيات بيوفّر </span><span class="accent">١٥–٢٠٪</span><span class="text-only">من الفاتورة.<br></span> 
+          على متوسط <span class="accent">٥٠٠ جنيه/شهر</span> → توفير يصل لـ <span class="accent">١٢٠٠ جنيه/سنة</span>
+        </div>
+      </div>
+      <div class="ben-card">
+        <div class="head"><span class="ico">😌</span><span class="htxt">راحة بال كاملة</span></div>
+        <div class="body">
+          مش محتاج تفكر — النظام بيراقب ويحلل<br>بدالك <span class="accent">٢٤/٧</span> بدون أي تدخل منك
+        </div>
+      </div>
+      <div class="ben-card">
+        <div class="head"><span class="ico">🌍</span><span class="htxt">تأثير على مستوى الدولة</span></div>
+        <div class="body">
+          لو <span class="accent">١٠٪ من المنازل</span> المصرية وفّرت ١٠٪ → تخفيف ضخم على شبكة الكهرباء القومية ويساعد مصر على أهداف كفاءة الطاقة <span class="accent">٢٠٣٥</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5 — COMPETITORS ══ -->
+<div class="slide" id="s5">
+  <canvas class="bg" id="cv-s5-bg"></canvas>
+  <div class="layout">
+    <div class="top">
+      <div class="tag">المنافسون</div>
+      <h2 class="main-title">ليه <span>إحنا</span> مختلفون؟</h2>
+    </div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>المنتج</th>
+          <th>السعر</th>
+          <th>نقاط القوة</th>
+          <th>نقاط الضعف</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sense</strong> 🇺🇸</td>
+          <td class="num-cell">$299</td>
+          <td class="green">AI يتعرف على الأجهزة تلقائياً</td>
+          <td class="red">غالي — لا يدعم التعريفة المصرية — لا توصيات عربية</td>
+        </tr>
+        <tr>
+          <td><strong>Emporia Vue 3</strong> 🇺🇸</td>
+          <td class="num-cell">$100–200</td>
+          <td class="green">دقة عالية — بدون اشتراك شهري</td>
+          <td class="red">يحتاج كهربائي للتركيب — متاح في أمريكا فقط</td>
+        </tr>
+        <tr>
+          <td><strong>Shelly EM</strong> 🇪🇺</td>
+          <td class="num-cell">$35–50</td>
+          <td class="green">سعر منخفض — مفتوح المصدر</td>
+          <td class="red">بيانات خام فقط — لا AI — لا توصيات</td>
+        </tr>
+        <tr class="us-row">
+          <td><strong>مشروعنا</strong> 🇪🇬</td>
+          <td class="num-cell" style="color:#6fcf97">~تكلفة الجهاز</td>
+          <td class="green">AI مدرّب على بيانات مصرية — توصيات بالعربي — تعريفة مصرية مدمجة</td>
+          <td style="color:rgba(255,255,255,.4)">نموذج أولي — يحتاج بيانات إضافية</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="our-edge">
+      <div class="e-item">مُصمَّم للبيئة المصرية</div>
+      <div class="e-item">توصيات ذكية بالعربي</div>
+      <div class="e-item">نموذج AI على بيانات محلية</div>
+      <div class="e-item">تعريفة الكهرباء المصرية مدمجة</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6 — THE ASK ══ -->
+<div class="slide" id="s6">
+  <canvas class="bg" id="cv-s6-bg"></canvas>
+  <div class="layout">
+    <div class="top">
+      <div class="tag">ما نطلبه</div>
+      <h2 class="main-title">محتاجين <span>دعمكم</span></h2>
+    </div>
+    <div class="budget-rows">
+      <div class="budget-row">
+        <div class="label"><span class="ico">🔌</span> أجهزة Shelly EM Gen3 (٢٥–٣٠ جهاز)</div>
+        <div class="price">~٥٠,٠٠٠–٦٠,٠٠٠ جنيه</div>
+      </div>
+      <div class="budget-row">
+        <div class="label"><span class="ico">☁️</span> خدمة السحابة AWS IoT — سنة كاملة</div>
+        <div class="price">~٣٠,٠٠٠–٥٠,٠٠٠ جنيه</div>
+      </div>
+      <div class="budget-row">
+        <div class="label"><span class="ico">🛠️</span> بناء المنصة والـ Hosting</div>
+        <div class="price">~١٠,٠٠٠–٢٥,٠٠٠ جنيه</div>
+      </div>
+    </div>
+    <div class="budget-total">
+      <div class="label">📊 الإجمالي المطلوب</div>
+      <div class="price">~٩٠,٠٠٠ – ١٣٥,٠٠٠ جنيه</div>
+    </div>
+    <p class="deliverable">في مقابل: قاعدة بيانات حقيقية من ٣٠ منزل مصري × ١٢ شهراً — لتدريب نموذج يخدم ملايين</p>
+  </div>
+</div>
+
+<!-- ══ S7 — CLOSING ══ -->
+<div class="slide" id="s7">
+  <canvas class="bg" id="cv-s7-bg"></canvas>
+  <div class="content">
+    <p class="pre">إحنا مش بنبيع منتج</p>
+    <h2 class="big">إحنا <span>بنوفرلك فلوسك</span><br>وبنخليك تستفاد<br>بأكبر قدر من أجهزتك</h2>
+    <p class="tagline">
+      مع دعمكم، هنحوّل بيانات من ٣٠ منزل مصري حقيقي<br>
+      لنموذج ذكاء اصطناعي يخدم ملايين الأسر المصرية
+    </p>
+    <div class="cta-bar">⚡ شكراً لاهتمامكم</div>
+  </div>
+</div>
+
+<!-- ══ S8 — TEAM ══ -->
+<div class="slide" id="s8">
+  <canvas class="bg" id="cv-s8-bg"></canvas>
+  <div class="layout">
+    <div class="top">
+      <div class="tag">الفريق</div>
+      <h2 class="main-title">من <span>نحن؟</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="member">
+        <!-- <div class="avatar">👤</div> -->
+        <img src="C:\Users\iMohamed\Downloads\mohamed.jpeg" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid rgba(254,221,43,.25);display:block;margin:0 auto .8rem;">
+        <div class="name">محمد إبراهيم محمد</div>
+        <div class="role">هندسة الحاسبات والذكاء الاصطناعي</div>
+      </div>
+      <div class="member">
+        <!-- <div class="avatar">👤</div> -->
+        <img src="C:\Users\iMohamed\Downloads\ahmed.jpeg" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid rgba(254,221,43,.25);display:block;margin:0 auto .8rem;">
+        <div class="name">أحمد حسام الدين حسين</div>
+        <div class="role">هندسة الحاسبات والذكاء الاصطناعي</div>
+      </div>
+      <div class="member">
+        <!-- <div class="avatar">👤</div> -->
+        <img src="C:\Users\iMohamed\Downloads\sandy.jpeg" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid rgba(254,221,43,.25);display:block;margin:0 auto .8rem;">
+        <div class="name">ساندي علاء عياد</div>
+        <div class="role">هندسة الحاسبات والذكاء الاصطناعي</div>
+      </div>
+    </div>
+    <div class="supervisor-box">
+      <div class="sup-ico">🎓</div>
+      <div class="sup-info">
+        <div class="sup-name">أ.د. هشام حامد أمين</div>
+        <div class="sup-role">المشرف على المشروع</div>
+      </div>
+    </div>
+    <div class="univ-line">كلية الهندسة — جامعة سوهاج &nbsp;|&nbsp; العام الدراسي ٢٠٢٥–٢٠٢٦</div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+
+
+<div class="hint" id="hint">اضغط Space أو مفاتيح الأسهم للتنقل</div>
+
+<script>
+// ── SLIDES ──
+const slides = ['s1','s2','s3a','s3b','s4','s5','s6','s7','s8'];
+const N = slides.length;
+let cur = 0;
+const ar = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+
+
+function updateNav(){
+  document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
+}
+
+function goTo(idx){
+  document.getElementById(slides[cur]).classList.remove('active');
+  cur=(idx+N)%N;
+  document.getElementById(slides[cur]).classList.add('active');
+  updateNav();
+}
+function navigate(d){goTo(cur+d);}
+
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'||e.key==='ArrowLeft'){e.preventDefault();navigate(1);}
+  if(e.key==='ArrowRight')navigate(-1);
+});
+// NO touch/swipe — desktop/laptop only
+updateNav();
+
+/* ══════════════════════════════
+   CANVAS HELPERS
+══════════════════════════════ */
+function bgGrid(ctx,W,H,color='rgba(254,221,43,0.025)',step=80){
+  ctx.strokeStyle=color; ctx.lineWidth=1;
+  for(let x=0;x<W;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+
+function darkBg(cv,c1,c2,radial=false){
+  const ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  let bg;
+  if(radial){
+    bg=ctx.createRadialGradient(cv.width*.5,cv.height*.45,0,cv.width*.5,cv.height*.45,cv.width*.75);
+  }else{
+    bg=ctx.createLinearGradient(0,0,cv.width,cv.height);
+  }
+  bg.addColorStop(0,c1); bg.addColorStop(1,c2);
+  ctx.fillStyle=bg; ctx.fillRect(0,0,cv.width,cv.height);
+  bgGrid(ctx,cv.width,cv.height);
+  return ctx;
+}
+
+/* S1 BG + METER */
+function drawS1(){
+  const ctx=darkBg(document.getElementById('cv-s1-bg'),'#1a5c4a','#060e0b',true);
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  // glow
+  const o=ctx.createRadialGradient(W*.5,H*.42,0,W*.5,H*.42,260);
+  o.addColorStop(0,'rgba(254,221,43,0.15)'); o.addColorStop(1,'rgba(254,221,43,0)');
+  ctx.fillStyle=o; ctx.fillRect(0,0,W,H);
+  // bolt decoration
+  [
+    [W*.12,H*.18,90,'rgba(254,221,43,0.1)'],
+    [W*.84,H*.72,55,'rgba(254,221,43,0.07)']
+  ].forEach(([x,y,s,c])=>drawBolt(ctx,x,y,s,c));
+}
+
+function drawBolt(ctx,x,y,s,c){
+  ctx.save(); ctx.translate(x,y); ctx.fillStyle=c;
+  ctx.beginPath();
+  ctx.moveTo(s*.4,0); ctx.lineTo(s*.1,s*.45); ctx.lineTo(s*.38,s*.45);
+  ctx.lineTo(0,s); ctx.lineTo(s*.6,s*.52); ctx.lineTo(s*.32,s*.52);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+function drawMeter(){
+  const cv=document.getElementById('cv-meter');
+  const ctx=cv.getContext('2d');
+  const W=180,H=180,cx=90,cy=100,r=72;
+  ctx.clearRect(0,0,W,H);
+  // outer track
+  ctx.strokeStyle='rgba(254,221,43,0.18)'; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI*.75,Math.PI*.25); ctx.stroke();
+  // colored arc
+  const arcGrad=ctx.createLinearGradient(cx-r,cy,cx+r,cy);
+  arcGrad.addColorStop(0,'rgba(16,59,49,0.5)');
+  arcGrad.addColorStop(0.55,'rgba(254,200,20,0.7)');
+  arcGrad.addColorStop(1,'rgba(254,221,43,1)');
+  ctx.strokeStyle=arcGrad; ctx.lineWidth=8;
+  ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy,r-6,Math.PI*.75,Math.PI*.75+Math.PI*1.22); ctx.stroke();
+  // ticks
+  ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=2;
+  for(let i=0;i<=8;i++){
+    const a=Math.PI*.75+i*(Math.PI*1.5/8);
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*(r-14),cy+Math.sin(a)*(r-14));
+    ctx.lineTo(cx+Math.cos(a)*(r-20),cy+Math.sin(a)*(r-20));
+    ctx.stroke();
+  }
+  // needle
+  const na=Math.PI*.75+Math.PI*.9;
+  ctx.save();
+  ctx.strokeStyle='rgba(255,255,255,0.95)'; ctx.lineWidth=2.5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(na)*(r-10),cy+Math.sin(na)*(r-10)); ctx.stroke();
+  ctx.restore();
+  // center
+  ctx.fillStyle='var(--yellow,#FEDD2B)';
+  ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2); ctx.fill();
+  // label
+  ctx.fillStyle='rgba(254,221,43,0.7)'; ctx.font='bold 13px Cairo,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('kWh',cx,cy+r*.42);
+}
+
+/* S2 BG + CHART */
+function drawS2Bg(){
+  darkBg(document.getElementById('cv-s2-bg'),'#080f0d','#0d1a15');
+}
+
+function drawS2Chart(){
+  const cv=document.getElementById('cv-s2-chart');
+  const box=cv.parentElement;
+  cv.width=box.offsetWidth||420; cv.height=box.offsetHeight||500;
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  ctx.fillStyle='#09150f'; ctx.fillRect(0,0,W,H);
+
+  // Title
+  ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font='bold 13px Cairo,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('توزيع استهلاك الكهرباء في مصر',W/2,28);
+  ctx.font='11px Cairo,sans-serif'; ctx.fillStyle='rgba(255,255,255,.3)';
+  ctx.fillText('المصدر: CAPMAS 2022 + UNEP',W/2,46);
+
+  // === DONUT CHART ===
+  const cx=W/2,cy=H*0.34,R=Math.min(W,H)*0.19,r=Math.min(W,H)*0.1;
+  const segs=[
+    {val:37.6,label:'المنازل',color:'#FEDD2B'},
+    {val:30.4,label:'الصناعة',color:'#4FC3F7'},
+    {val:17.0,label:'حكومة وخدمات',color:'#A5D6A7'},
+    {val:15.0,label:'أخرى',color:'rgba(255,255,255,0.2)'},
+  ];
+  let start=-Math.PI/2;
+  segs.forEach(s=>{
+    const sweep=2*Math.PI*s.val/100;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,R,start,start+sweep);
+    ctx.closePath();
+    ctx.fillStyle=s.color; ctx.fill();
+    // inner cutout
+    start+=sweep;
+  });
+  // cutout
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle='#09150f'; ctx.fill();
+  // center text
+  ctx.fillStyle='var(--yellow,#FEDD2B)'; ctx.font='bold 22px Cairo,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('٣٧٫٦٪',cx,cy+4);
+  ctx.fillStyle='rgba(255,255,255,.4)'; ctx.font='10px Cairo,sans-serif';
+  ctx.fillText('حصة المنازل',cx,cy+20);
+
+  // legend
+  let ly=285;
+  segs.forEach(s=>{
+    ctx.fillStyle=s.color;
+    ctx.fillRect(16,ly-10,14,14);
+    ctx.fillStyle='rgba(255,255,255,.65)'; ctx.font='12px Cairo,sans-serif'; ctx.textAlign='right';
+    ctx.fillText(s.label+' — '+s.val+'٪',W-16,ly+2);
+    ly+=28;
+  });
+
+  // separator
+  ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=1;
+  const sepY=H*0.77; ctx.beginPath(); ctx.moveTo(16,sepY); ctx.lineTo(W-16,sepY); ctx.stroke();
+
+  // === SUMMER BAR — AC load ===
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('حصة التكييف من الكهرباء — ذروة الصيف',W/2,H*0.82);
+
+  const barW=W-80,barH=28,bx=40,by=H*0.84;
+  ctx.fillStyle='rgba(255,255,255,0.07)';
+  ctx.beginPath(); ctx.roundRect(bx,by,barW,barH,6); ctx.fill();
+  const barFill=ctx.createLinearGradient(bx,0,bx+barW,0);
+  barFill.addColorStop(0,'#1a5c4a'); barFill.addColorStop(0.5,'rgba(254,221,43,0.8)'); barFill.addColorStop(1,'rgba(254,221,43,1)');
+  ctx.fillStyle=barFill;
+  ctx.beginPath(); ctx.roundRect(bx,by,barW*0.50,barH,6); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.7)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('٥٠٪ — التكييف',bx+8,by+18);
+
+  // standby bar
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('هدر Standby من كل فاتورة',W/2,H*0.933);
+  ctx.fillStyle='rgba(255,255,255,0.07)';
+  ctx.beginPath(); ctx.roundRect(bx,H*0.945,barW,28,6); ctx.fill();
+  const sGrad=ctx.createLinearGradient(bx,0,bx+barW,0);
+  sGrad.addColorStop(0,'#1a3d30'); sGrad.addColorStop(1,'rgba(235,87,87,0.8)');
+  ctx.fillStyle=sGrad;
+  ctx.beginPath(); ctx.roundRect(bx,H*0.945,barW*0.12,28,6); ctx.fill();
+  ctx.fillStyle='rgba(235,87,87,.9)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('٥–١٢٪ هدر صامت',bx+8,H*0.945+18);
+}
+
+/* S3A */
+function drawS3ABg(){
+  const ctx=darkBg(document.getElementById('cv-s3a-bg'),'#1a5c4a','#060e0b',true);
+  for(let i=0;i<70;i++){
+    ctx.fillStyle=`rgba(254,221,43,${Math.random()*.1})`;
+    ctx.beginPath(); ctx.arc(Math.random()*ctx.canvas.width,Math.random()*ctx.canvas.height,Math.random()*2+.5,0,Math.PI*2); ctx.fill();
+  }
+}
+
+function drawBulb(){
+  const cv=document.getElementById('cv-bulb');
+  const ctx=cv.getContext('2d');
+  const W=240,H=240,cx=120,cy=115;
+  ctx.clearRect(0,0,W,H);
+  // glow rings
+  [80,110,135].forEach((rad,i)=>{
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
+    g.addColorStop(0,`rgba(254,221,43,${0.12-i*.035})`); g.addColorStop(1,'transparent');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.fill();
+  });
+  ctx.save(); ctx.translate(cx,cy);
+  // bulb
+  const bg=ctx.createRadialGradient(-12,-22,8,0,0,62);
+  bg.addColorStop(0,'rgba(255,240,120,1)'); bg.addColorStop(.5,'rgba(254,200,20,0.9)'); bg.addColorStop(1,'rgba(180,120,0,0.7)');
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(0,-12,58,0,Math.PI*2); ctx.fill();
+  // shine
+  ctx.fillStyle='rgba(255,255,255,0.28)'; ctx.beginPath(); ctx.ellipse(-16,-34,14,19,-0.3,0,Math.PI*2); ctx.fill();
+  // base rings
+  [[-22,36,44,10],[[-20,46,40,8]],[[-17,54,34,8]]].flat(2).forEach((_,i,a)=>{
+    if(i%4===0&&i+3<a.length){
+      ctx.fillStyle='rgba(254,180,0,0.55)'; ctx.fillRect(a[i],a[i+1],a[i+2],a[i+3]);
+    }
+  });
+  ctx.fillStyle='rgba(254,180,0,0.55)';
+  ctx.fillRect(-22,36,44,10); ctx.fillRect(-20,46,40,8); ctx.fillRect(-17,54,34,8);
+  // filament
+  ctx.strokeStyle='rgba(16,59,49,0.55)'; ctx.lineWidth=2.5; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(-14,2); ctx.lineTo(0,-26); ctx.lineTo(14,2); ctx.stroke();
+  ctx.restore();
+  // dashed ring
+  ctx.strokeStyle='rgba(254,221,43,0.22)'; ctx.lineWidth=1.5; ctx.setLineDash([4,7]);
+  ctx.beginPath(); ctx.arc(cx,cy,112,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+}
+
+/* S3B DASHBOARD CANVAS */
+function drawDash(){
+  const cv=document.getElementById('cv-dash');
+  const box=cv.parentElement;
+  cv.width=box.offsetWidth||480; cv.height=box.offsetHeight-30||480;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#0a1a14'; ctx.fillRect(0,0,W,H);
+  // header
+  ctx.fillStyle='rgba(254,221,43,0.09)'; ctx.fillRect(0,0,W,46);
+  ctx.fillStyle='rgba(254,221,43,0.55)'; ctx.font='bold 13px Cairo,sans-serif'; ctx.textAlign='right';
+  ctx.fillText('لوحة تحكم الطاقة الذكية',W-16,29);
+  ctx.fillStyle='rgba(255,255,255,.25)'; ctx.font='11px Cairo,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('نموذج أولي',16,29);
+  // bars
+  const items=[
+    {label:'التكييف',pct:.48,color:'#EF9A9A',kwh:'١٢٠ kWh'},
+    {label:'الثلاجة',pct:.22,color:'#4FC3F7',kwh:'٥٥ kWh'},
+    {label:'السخان', pct:.18,color:'#A5D6A7',kwh:'٤٥ kWh'},
+    {label:'الغسالة',pct:.12,color:'#FFE082',kwh:'٣٠ kWh'},
+  ];
+  items.forEach((it,i)=>{
+    const y=62+i*52;
+    ctx.fillStyle='rgba(255,255,255,.05)'; ctx.beginPath(); ctx.roundRect(14,y,W-28,38,6); ctx.fill();
+    ctx.fillStyle=it.color; ctx.beginPath(); ctx.roundRect(14,y,(W-28)*it.pct,38,6); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.font='bold 13px Cairo,sans-serif'; ctx.textAlign='right'; ctx.fillText(it.label,W-22,y+24);
+    ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='left'; ctx.fillText(it.kwh,22,y+24);
+  });
+  // divider
+  ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(14,278); ctx.lineTo(W-14,278); ctx.stroke();
+  // line chart
+  ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='right';
+  ctx.fillText('الاستهلاك الأسبوعي (kWh)',W-14,298);
+  const pts=[42,65,58,80,55,72,48,90,63,52,75,44];
+  const cx0=14,cy0=310,cw=W-28,ch=130;
+  // area fill
+  const areaGrad=ctx.createLinearGradient(0,cy0,0,cy0+ch);
+  areaGrad.addColorStop(0,'rgba(254,221,43,0.15)'); areaGrad.addColorStop(1,'rgba(254,221,43,0)');
+  ctx.fillStyle=areaGrad;
+  ctx.beginPath();
+  pts.forEach((p,i)=>{
+    const x=cx0+i*cw/(pts.length-1),y=cy0+ch-((p-40)/(55))*ch;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.lineTo(cx0+cw,cy0+ch); ctx.lineTo(cx0,cy0+ch); ctx.closePath(); ctx.fill();
+  // line
+  const lg=ctx.createLinearGradient(cx0,0,cx0+cw,0);
+  lg.addColorStop(0,'rgba(254,221,43,0.5)'); lg.addColorStop(1,'rgba(254,221,43,1)');
+  ctx.strokeStyle=lg; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.beginPath();
+  pts.forEach((p,i)=>{
+    const x=cx0+i*cw/(pts.length-1),y=cy0+ch-((p-40)/55)*ch;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  // dots
+  pts.forEach((p,i)=>{
+    const x=cx0+i*cw/(pts.length-1),y=cy0+ch-((p-40)/55)*ch;
+    ctx.fillStyle='#FEDD2B'; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();
+  });
+  // x labels
+  const days=['أح','إث','ث','أر','خ','ج','س','أح','إث','ث','أر','ج'];
+  ctx.fillStyle='rgba(255,255,255,.25)'; ctx.font='10px Cairo,sans-serif'; ctx.textAlign='center';
+  days.forEach((d,i)=>{
+    const x=cx0+i*cw/(pts.length-1);
+    ctx.fillText(d,x,cy0+ch+14);
+  });
+  // KPI strip
+  ctx.fillStyle='rgba(254,221,43,0.07)'; ctx.fillRect(0,H-42,W,42);
+  ctx.fillStyle='rgba(254,221,43,0.7)'; ctx.font='bold 12px Cairo,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('إجمالي الأسبوع: ٢٥٠ kWh  |  التكلفة المتوقعة: ٣٤٥ جنيه  |  التوفير الممكن: ٦٩ جنيه ✅',W/2,H-18);
+}
+
+/* S4 BG */
+function drawS4Bg(){ darkBg(document.getElementById('cv-s4-bg'),'#050c09','#0d1a14'); }
+
+/* S5 BG */
+function drawS5Bg(){ darkBg(document.getElementById('cv-s5-bg'),'#080f0d','#0c1810'); }
+
+/* S6 BG */
+function drawS6Bg(){
+  const cv=document.getElementById('cv-s6-bg');
+  const ctx=darkBg(cv,'#050c09','#0d1a14');
+  // big EGP watermark
+  ctx.save(); ctx.globalAlpha=0.04;
+  ctx.font=`bold ${cv.height*.45}px Cairo,sans-serif`; ctx.fillStyle='#FEDD2B';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('£',cv.width/2,cv.height/2);
+  ctx.restore();
+}
+
+/* S7 BG */
+function drawS7Bg(){
+  const ctx=darkBg(document.getElementById('cv-s7-bg'),'#1a5c4a','#060e0b',true);
+  const W=ctx.canvas.width,H=ctx.canvas.height;
+  // big glow
+  const g=ctx.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,350);
+  g.addColorStop(0,'rgba(254,221,43,0.12)'); g.addColorStop(1,'transparent');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // stars
+  for(let i=0;i<100;i++){
+    ctx.fillStyle=`rgba(254,221,43,${Math.random()*.1})`;
+    ctx.beginPath(); ctx.arc(Math.random()*W,Math.random()*H,Math.random()*1.5+.3,0,Math.PI*2); ctx.fill();
+  }
+}
+
+/* S8 BG */
+function drawS8Bg(){ darkBg(document.getElementById('cv-s8-bg'),'#060d0a','#0c1a14'); }
+
+/* ── INIT ── */
+function init(){
+  drawS1(); drawMeter();
+  drawS2Bg(); drawS2Chart();
+  drawS3ABg(); drawBulb();
+  drawDash();
+  drawS4Bg(); drawS5Bg(); drawS6Bg(); drawS7Bg(); drawS8Bg();
+}
+
+window.addEventListener('load',init);
+window.addEventListener('resize',()=>{
+  [drawS1,drawS2Bg,drawS3ABg,drawS4Bg,drawS5Bg,drawS6Bg,drawS7Bg,drawS8Bg].forEach(f=>f());
+});
+</script>
+</body>
+</html>

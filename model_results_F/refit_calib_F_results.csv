@@ -1,0 +1,3 @@
+appliance,houses_evaluated,n_improved,n_degraded,zero_shot_w30,before_calib_w30,after_calib_w30,before_calib_mae,after_calib_mae,before_med_mape,after_med_mape
+FRIDGE,10,1,3,64.3,56.7,44.2,2.562,3.633,26.3,37.6
+WASHING_MACHINE,16,10,1,49.7,49.5,63.2,1.813,1.374,29.3,17.1

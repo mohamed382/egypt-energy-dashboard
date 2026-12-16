@@ -1,0 +1,5 @@
+appliance,algorithm,n_train,n_test,mae_kwh,rmse_kwh,mean_mape_pct,median_mape_pct,within_30_pct
+AC,LightGBM,195,47,5.1977,9.6068,102.3,25.8,51.4
+FRIDGE,MLP,338,80,2.4676,4.1956,19.5,10.1,78.9
+WASHING_MACHINE,LightGBM,302,75,1.5069,2.6207,30.5,20.8,67.7
+WATER_HEATER,LightGBM,176,39,4.8228,9.6562,33.4,17.9,75.8

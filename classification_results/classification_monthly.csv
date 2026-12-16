@@ -1,0 +1,5 @@
+granularity,split,appliance,n_total,n_on,n_off,pct_on,accuracy,precision,recall,f1,specificity,tp,fp,fn,tn
+monthly,house-split internal,WATER_HEATER,85,77,8,90.6,87.1,100.0,85.7,92.3,100.0,66,0,11,8
+monthly,house-split internal,AC,87,54,33,62.1,98.9,100.0,98.1,99.1,100.0,53,0,1,33
+monthly,REFIT zero-shot,FRIDGE,224,209,15,93.3,95.1,95.0,100.0,97.4,26.7,209,11,0,4
+monthly,REFIT zero-shot,WASHING_MACHINE,382,349,33,91.4,94.2,94.1,100.0,96.9,33.3,349,22,0,11

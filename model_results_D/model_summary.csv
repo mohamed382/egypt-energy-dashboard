@@ -1,0 +1,5 @@
+appliance,algorithm,datasets,n_train,n_test,mae_kwh,rmse_kwh,mean_mape_pct,median_mape_pct,within_30_pct
+AC,LGBM,PLEGMA,195,47,5.1977,9.6068,102.3,25.8,51.4
+FRIDGE,MLP,DEDDIAG+UKDALE,190,44,2.4524,4.1484,18.3,7.6,90.2
+WASHING_MACHINE,LGBM-2stage,DEDDIAG,97,22,1.5359,2.5708,21.8,14.7,76.2
+WATER_HEATER,LGBM-2stage-reg,PLEGMA,126,28,3.3272,6.1107,23.7,19.2,77.3

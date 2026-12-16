@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egyptian Home Energy Dashboard</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo-wrap">
+      <img src="/static/img/logo.png" alt="logo"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="logo-emoji" style="display:none">&#9889;</span>
+    </div>
+    <div>
+      <div class="header-title">Egyptian Home Energy Dashboard</div>
+      <div class="header-subtitle">AI-Driven Power Usage Optimization</div>
+    </div>
+  </div>
+  <div class="header-badge">EGYPT SIMULATION</div>
+</header>
+
+<!-- UPLOAD -->
+<div id="upload-section">
+  <div class="hero-block">
+    <p class="hero-label">Predict. Analyse.<br><span>Optimise.</span></p>
+    <p class="hero-sub">Upload your household electric data — all monthly CSV files from
+      one house folder — for AI-powered weekly energy predictions, Egyptian tariff
+      cost estimates, and personalised recommendations.</p>
+  </div>
+
+  <div class="upload-card">
+    <h3>&#128194; Upload Household Data</h3>
+    <div class="house-name-row">
+      <label>Household Name</label>
+      <input type="text" id="house-name" placeholder="e.g. House 01 - Cairo"
+             value="My Egyptian Household">
+    </div>
+
+    <div class="upload-zone-single" id="zone-main"
+         ondragover="dragOver(event)" ondragleave="dragLeave()"
+         ondrop="dropFiles(event)">
+      <input type="file" id="file-main" multiple accept=".csv"
+             onchange="filesChosen()">
+      <div class="upload-zone-icon">&#9889;</div>
+      <div class="upload-zone-title">Drop all monthly CSVs here</div>
+      <div class="upload-zone-sub">
+        Select the entire Electric_data folder contents
+        (Ctrl+A to select all &mdash; includes metadata file)
+      </div>
+      <div class="upload-zone-pills" id="upload-pills"></div>
+    </div>
+
+    <div class="upload-detected" id="upload-detected" style="display:none">
+      <div class="upload-detected-title">&#128268; Appliances detected</div>
+      <div class="upload-detected-list" id="detected-list"></div>
+    </div>
+
+    <button class="btn-analyze" id="btn-analyze" onclick="runAnalysis()">
+      &#9889; Analyse My Household
+    </button>
+  </div>
+
+  <div class="acknowledgement-card">
+    <div class="ack-icon">&#127891;</div>
+    <div class="ack-body">
+      <div class="ack-title">Academic Acknowledgement</div>
+      <p class="ack-text">
+        This system was developed as a graduation project at the
+        <strong>Faculty of Engineering, Sohag University</strong> (2025&#8211;2026),
+        under the supervision of <strong>Dr.&nbsp;Hesham&nbsp;Hamed</strong>.
+        We are deeply grateful for his expert guidance, continuous support,
+        and invaluable feedback throughout every phase of this research &#8212;
+        from dataset selection and model design to evaluation and deployment.
+        His mentorship made this work possible.
+      </p>
+      <div class="ack-sig">
+        &#10024; With sincere thanks &amp; appreciation &#8212;
+        <em>Mohamed &amp; the Energy AI Team</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="loader-scarab">&#129362;</div>
+  <div class="loader-text">Running AI predictions&#8230;</div>
+  <div class="loader-sub">Preprocessing weekly features &#183; Running models &#183; Computing metrics</div>
+</div>
+
+<!-- RESULTS -->
+<div id="results-section">
+  <div class="results-header">
+    <div>
+      <div class="results-house-name" id="r-house-name">-</div>
+      <div class="results-meta" id="r-meta">-</div>
+    </div>
+    <button class="btn-back" onclick="showUpload()">&larr; New Analysis</button>
+  </div>
+
+  <!-- Model note banner -->
+  <div class="model-note-banner" id="model-note-banner">
+    <div class="model-note-inner">
+      <span class="model-note-item zero-shot">
+        &#127919; <strong>Zero-Shot</strong> (Fridge &amp; Washing Machine):
+        Models trained on European datasets, never seen this household.
+      </span>
+      <span class="model-note-sep">&#160;&#183;&#160;</span>
+      <span class="model-note-item internal">
+        &#127968; <strong>Internally Tested</strong> (Water Heater &amp; AC):
+        Models trained and tested on PLEGMA Greek households only.
+      </span>
+    </div>
+  </div>
+
+  <!-- Tariff / Cost overview -->
+  <div class="dashboard">
+    <div class="section-heading">&#128202; Household Overview</div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Monthly Total</div>
+        <div class="kpi-value" id="k-kwh">-<span class="kpi-unit"> kWh</span></div>
+        <div class="kpi-sub" id="k-kwh-sub">-</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Avg Monthly Cost</div>
+        <div class="kpi-value" id="k-cost">-<span class="kpi-unit"> EGP</span></div>
+        <div class="kpi-sub" id="k-cost-sub">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tariff Tier</div>
+        <div id="k-tier-pill">-</div>
+        <div class="headroom-bar">
+          <div id="k-headroom-label" style="font-size:0.72rem;color:var(--text-light)">-</div>
+          <div class="headroom-track">
+            <div class="headroom-fill" id="k-headroom-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Peak Month</div>
+        <div class="kpi-value" id="k-peak">-<span class="kpi-unit"> kWh</span></div>
+        <div class="kpi-sub" id="k-peak-sub">-</div>
+      </div>
+    </div>
+
+    <!-- Rolling Forecast Section -->
+    <div class="section-heading">&#128200; Rolling Monthly Forecast — Predicted vs Actual</div>
+
+    <div class="forecast-accuracy-row" id="forecast-accuracy-row"></div>
+
+    <div class="chart-card">
+      <h3>&#128200; Month-by-Month Rolling Predictions
+        <span class="badge">kWh/month · predicted vs actual</span>
+      </h3>
+      <div class="forecast-note" id="forecast-note"></div>
+      <div class="chart-wrap" style="height:320px"><canvas id="chart-rolling"></canvas></div>
+    </div>
+
+    <div class="chart-card">
+      <h3>&#127919; Rolling W30% Accuracy — Month by Month
+        <span class="badge">cumulative</span>
+      </h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="chart-rolling-w30"></canvas></div>
+    </div>
+
+    <!-- Combined weekly chart -->
+    <div class="chart-card">
+      <h3>&#128202; Weekly Consumption — All Appliances
+        <span class="badge">kWh/week</span>
+      </h3>
+      <div class="chart-wrap"><canvas id="chart-weekly"></canvas></div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <h3>&#127963; Monthly kWh vs Egyptian Tariff Tiers</h3>
+        <div class="chart-wrap"><canvas id="chart-tiers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>&#128309; Appliance Cost Share</h3>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="chart-pie"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PER-APPLIANCE SECTIONS ── -->
+    <div id="appliance-sections"></div>
+
+    <!-- AI Recommendations -->
+    <div class="chart-card">
+      <h3>&#128161; AI-Powered Recommendations</h3>
+      <div id="ai-recs-loading" style="display:none;text-align:center;
+           padding:2rem;color:var(--text-light);font-size:0.9rem">
+        &#129302; Generating personalised recommendations&#8230;
+      </div>
+      <div id="ai-recs-content"></div>
+    </div>
+
+    <!-- Monthly table -->
+    <div class="chart-card">
+      <h3>&#128197; Month-by-Month Breakdown</h3>
+      <div class="table-scroll">
+        <table class="monthly-table" id="monthly-table">
+          <thead><tr id="monthly-thead-row"></tr></thead>
+          <tbody id="monthly-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

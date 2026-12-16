@@ -1,0 +1,11 @@
+streak_start,streak_end,days_off,season,day_type,month
+2022-10-24,2022-10-25,2,Autumn,Weekday,2022-10
+2022-10-29,2022-10-30,2,Autumn,Weekend,2022-10
+2022-11-27,2022-11-28,2,Autumn,Weekend,2022-11
+2022-12-04,2022-12-04,1,Winter,Weekend,2022-12
+2022-12-24,2022-12-26,3,Winter,Weekend,2022-12
+2022-12-29,2023-01-02,5,Winter,Weekday,2022-12
+2023-01-08,2023-01-11,4,Winter,Weekend,2023-01
+2023-01-18,2023-01-24,7,Winter,Weekday,2023-01
+2023-02-01,2023-03-31,59,Winter,Weekday,2023-02
+2023-04-16,2023-04-17,2,Spring,Weekend,2023-04

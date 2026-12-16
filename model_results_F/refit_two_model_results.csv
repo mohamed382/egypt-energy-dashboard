@@ -1,0 +1,3 @@
+appliance,houses_evaluated,n_improved,n_degraded,zero_shot_w30,bias_corr_w30,finetune_w30,raw_eval_w30,two_model_w30,raw_eval_mae,two_model_mae
+FRIDGE,10,6,0,64.3,44.2,52.9,41.3,63.5,4.393,2.402
+WASHING_MACHINE,16,9,6,49.7,63.2,,46.3,52.1,2.04,1.776

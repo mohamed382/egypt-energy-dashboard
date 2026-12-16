@@ -1,0 +1,4 @@
+house,n_eval,w30_raw,w30_two,w30_bias,delta_w30,pct_over_corrected,pct_under_corrected,diagnosis
+REFIT_House_08,23,34.8,17.4,13.0,-17.4,82.6,0.0,Over-correction: 83% months predicted >130% actual
+REFIT_House_15,6,100.0,83.3,100.0,-16.7,16.7,0.0,Mixed errors — no dominant direction
+REFIT_House_20,3,100.0,33.3,0.0,-66.7,0.0,66.7,Small eval window (<=3 months) — W30 metric unreliable

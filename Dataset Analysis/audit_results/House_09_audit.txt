@@ -1,0 +1,241 @@
+
+========================================================================
+  LOADING  House_09
+========================================================================
+  Loaded 8 electric files -> 2,090,880 rows
+  Loaded 8 environmental files -> 9,209 rows
+
+  ------------------------------------------------------------------------
+  ENVIRONMENTAL DATA  --  House House_09
+  ------------------------------------------------------------------------
+  Internal Temperature         missing=0.7%  mean=22.99  min=12.3  max=30.7
+  Internal Humidity            missing=0.0%  mean=61.95  min=24.0  max=92.0
+  External Humidity            missing=0.1%  mean=63.68  min=22.0  max=99.0
+
+  Appliances detected: ['Water_Heater', 'Fridge', 'Washer']
+
+  Processing Water_Heater (column: 'boiler') ...
+
+========================================================================
+  HOUSE House_09  |  Water_Heater
+========================================================================
+
+  DATE RANGE  : 2023-01-02 -> 2023-12-09  (11.2 months)
+  HOURS       : 8,208 actual / 8,208 expected  ->  100.0%
+  MISSING HRS : 0
+
+  ------------------------------------------------------------------------
+  DEVICE ACTIVITY
+  ------------------------------------------------------------------------
+  Hours OFF        : 72.8%
+  Hours low (1-5m) : 25.8%
+  Hours heavy(>30m): 0.4%
+  Mean ON min/hr   : 3.04
+  Peak Active min  : 60.0
+
+  ------------------------------------------------------------------------
+  TIMESTAMP GAPS  (> 2h)
+  ------------------------------------------------------------------------
+  No significant gaps detected.
+
+  ------------------------------------------------------------------------
+  CONSECUTIVE OFF-DAY STREAKS
+  ------------------------------------------------------------------------
+  Total streaks : 11
+  Total off days: 246
+  Longest streak: 23 days
+
+  By Season:
+    Autumn   : 3 streaks  |  67 days off
+    Spring   : 3 streaks  |  68 days off
+    Summer   : 3 streaks  |  68 days off
+    Winter   : 2 streaks  |  43 days off
+
+  Top 3 longest:
+    2023-01-10 -> 2023-02-01  (23 days, Winter)
+    2023-03-10 -> 2023-04-01  (23 days, Spring)
+    2023-05-10 -> 2023-06-01  (23 days, Spring)
+
+  ------------------------------------------------------------------------
+  MONTHLY CONSUMPTION  (Active Minutes)
+  ------------------------------------------------------------------------
+  12 months total  |  11 OK  |  1 LOW_COVERAGE
+  Mean : 567 min/month
+  Std  : 83
+  Min  : 453   Max: 689
+
+  Month       ActiveMin   Cov%    ON% Season   Flag
+  ---------- ---------- ------ ------ -------- --------------
+  2023-01           678  96.8%  23.5% Winter   OK
+  2023-02           469 100.0%  22.9% Winter   OK
+  2023-03           580 100.0%  21.4% Spring   OK
+  2023-04           689 100.0%  22.8% Spring   OK
+  2023-05           569 100.0%  23.0% Spring   OK
+  2023-06           572 100.0%  25.1% Summer   OK
+  2023-07           594 100.0%  23.7% Summer   OK
+  2023-08           665 100.0%  22.7% Summer   OK
+  2023-09           571 100.0%  19.3% Autumn   OK
+  2023-10           495 100.0%  15.9% Autumn   OK
+  2023-11           453 100.0%  20.7% Autumn   OK
+  2023-12           464  29.0%  63.9% Winter   LOW_COVERAGE
+
+  ------------------------------------------------------------------------
+  SEASONALITY
+  ------------------------------------------------------------------------
+  Autumn   :     507 avg min/month  (+/-60)  ########
+  Spring   :     613 avg min/month  (+/-66)  ##########
+  Summer   :     610 avg min/month  (+/-48)  ##########
+  Winter   :     537 avg min/month  (+/-122)  ########
+
+  Processing Fridge (column: 'fridge') ...
+
+========================================================================
+  HOUSE House_09  |  Fridge
+========================================================================
+
+  DATE RANGE  : 2023-01-02 -> 2023-12-09  (11.2 months)
+  HOURS       : 8,208 actual / 8,208 expected  ->  100.0%
+  MISSING HRS : 0
+
+  ------------------------------------------------------------------------
+  DEVICE ACTIVITY
+  ------------------------------------------------------------------------
+  Hours OFF        : 82.6%
+  Hours low (1-5m) : 0.3%
+  Hours heavy(>30m): 8.7%
+  Mean ON min/hr   : 31.99
+  Peak Active min  : 60.0
+
+  ------------------------------------------------------------------------
+  TIMESTAMP GAPS  (> 2h)
+  ------------------------------------------------------------------------
+  No significant gaps detected.
+
+  ------------------------------------------------------------------------
+  CONSECUTIVE OFF-DAY STREAKS
+  ------------------------------------------------------------------------
+  Total streaks : 33
+  Total off days: 278
+  Longest streak: 25 days
+
+  By Season:
+    Autumn   : 11 streaks  |  75 days off
+    Spring   : 7 streaks  |  74 days off
+    Summer   : 6 streaks  |  77 days off
+    Winter   : 9 streaks  |  52 days off
+
+  Top 3 longest:
+    2023-05-08 -> 2023-06-01  (25 days, Spring)
+    2023-07-08 -> 2023-08-01  (25 days, Summer)
+    2023-08-08 -> 2023-09-01  (25 days, Summer)
+
+  ------------------------------------------------------------------------
+  MONTHLY CONSUMPTION  (Active Minutes)
+  ------------------------------------------------------------------------
+  12 months total  |  11 OK  |  1 LOW_COVERAGE
+  Mean : 3813 min/month
+  Std  : 268
+  Min  : 3229   Max: 4131
+
+  Month       ActiveMin   Cov%    ON% Season   Flag
+  ---------- ---------- ------ ------ -------- --------------
+  2023-01          3229  96.8%  11.5% Winter   OK
+  2023-02          3758 100.0%  16.5% Winter   OK
+  2023-03          4131 100.0%  17.6% Spring   OK
+  2023-04          3975 100.0%  17.5% Spring   OK
+  2023-05          3768 100.0%  16.1% Spring   OK
+  2023-06          3924 100.0%  16.7% Summer   OK
+  2023-07          3773 100.0%  16.1% Summer   OK
+  2023-08          3626 100.0%  16.1% Summer   OK
+  2023-09          4079 100.0%  16.5% Autumn   OK
+  2023-10          3998 100.0%  16.1% Autumn   OK
+  2023-11          3469 100.0%  16.7% Autumn   OK
+  2023-12          4023  29.0%  62.0% Winter   LOW_COVERAGE
+
+  ------------------------------------------------------------------------
+  SEASONALITY
+  ------------------------------------------------------------------------
+  Autumn   :    3849 avg min/month  (+/-331)  ##############################
+  Spring   :    3958 avg min/month  (+/-182)  ##############################
+  Summer   :    3774 avg min/month  (+/-149)  ##############################
+  Winter   :    3670 avg min/month  (+/-404)  ##############################
+
+  ------------------------------------------------------------------------
+  OUTLIER MONTHS  (>2 std from mean)
+  ------------------------------------------------------------------------
+  2023-01  3229 min  z=-2.18  LOW  Winter  [OK]
+
+  Processing Washer (column: 'washing_machine') ...
+
+========================================================================
+  HOUSE House_09  |  Washer
+========================================================================
+
+  DATE RANGE  : 2023-01-02 -> 2023-12-09  (11.2 months)
+  HOURS       : 8,208 actual / 8,208 expected  ->  100.0%
+  MISSING HRS : 0
+
+  ------------------------------------------------------------------------
+  DEVICE ACTIVITY
+  ------------------------------------------------------------------------
+  Hours OFF        : 97.2%
+  Hours low (1-5m) : 1.9%
+  Hours heavy(>30m): 0.8%
+  Mean ON min/hr   : 15.82
+  Peak Active min  : 60.0
+
+  ------------------------------------------------------------------------
+  TIMESTAMP GAPS  (> 2h)
+  ------------------------------------------------------------------------
+  No significant gaps detected.
+
+  ------------------------------------------------------------------------
+  CONSECUTIVE OFF-DAY STREAKS
+  ------------------------------------------------------------------------
+  Total streaks : 21
+  Total off days: 310
+  Longest streak: 31 days
+
+  By Season:
+    Autumn   : 7 streaks  |  83 days off
+    Spring   : 6 streaks  |  80 days off
+    Summer   : 4 streaks  |  87 days off
+    Winter   : 4 streaks  |  60 days off
+
+  Top 3 longest:
+    2023-01-05 -> 2023-02-04  (31 days, Winter)
+    2023-07-07 -> 2023-08-05  (30 days, Summer)
+    2023-06-07 -> 2023-07-05  (29 days, Summer)
+
+  ------------------------------------------------------------------------
+  MONTHLY CONSUMPTION  (Active Minutes)
+  ------------------------------------------------------------------------
+  12 months total  |  11 OK  |  1 LOW_COVERAGE
+  Mean : 305 min/month
+  Std  : 211
+  Min  : 2   Max: 711
+
+  Month       ActiveMin   Cov%    ON% Season   Flag
+  ---------- ---------- ------ ------ -------- --------------
+  2023-01             2  96.8%   0.0% Winter   OK
+  2023-02           328 100.0%   1.2% Winter   OK
+  2023-03           299 100.0%   1.2% Spring   OK
+  2023-04           605 100.0%   1.8% Spring   OK
+  2023-05           426 100.0%   1.5% Spring   OK
+  2023-06           360 100.0%   1.5% Summer   OK
+  2023-07             4 100.0%   0.3% Summer   OK
+  2023-08           183 100.0%   0.5% Summer   OK
+  2023-09           320 100.0%   1.2% Autumn   OK
+  2023-10           245 100.0%   0.7% Autumn   OK
+  2023-11           711 100.0%   2.4% Autumn   OK
+  2023-12           174  29.0%   2.3% Winter   LOW_COVERAGE
+
+  ------------------------------------------------------------------------
+  SEASONALITY
+  ------------------------------------------------------------------------
+  Autumn   :     425 avg min/month  (+/-250)  #######
+  Spring   :     443 avg min/month  (+/-154)  #######
+  Summer   :     182 avg min/month  (+/-178)  ###
+  Winter   :     168 avg min/month  (+/-163)  ##
+
+  Report saved -> House_09_audit.txt

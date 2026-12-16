@@ -1,0 +1,69 @@
+=================================================================
+  POWER USAGE OPTIMIZATION REPORT
+  House    : PLEGMA_House_10 (Simulated Egyptian Household)
+  Proxy    : PLEGMA Greece — closest climate to Egypt
+  Mode     : Zero-Shot (LODO — No PLEGMA in Training)
+  Generated: 2026-06-23
+=================================================================
+
+CONSUMPTION OVERVIEW
+---------------------------------------------
+  Avg monthly consumption : 88.5 kWh
+  Avg monthly cost        : 67.94 EGP
+  Peak month              : 202.3 kWh  →  170.70 EGP
+  Lowest month            : 14.3 kWh  →  9.72 EGP
+  Current tariff tier     : T2: 51-100
+  Marginal rate           : 78 piasters/kWh
+
+RECOMMENDATION 1 — TIER MANAGEMENT
+---------------------------------------------
+  WARNING: Only 11.5 kWh before next tier boundary.
+    Current: 78 piasters/kWh
+    Next   : 95 piasters/kWh  (+17 piasters)
+    Reducing by 12 kWh/month saves ~1.96 EGP/month
+    Tip: shift major appliance use to night hours (9pm-6am)
+
+RECOMMENDATION 2 — SEASONAL PLANNING (Mediterranean Climate)
+---------------------------------------------
+  Summer data only: 109.8 kWh/month → 85.73 EGP
+  Note: Full-year data needed for seasonal comparison.
+
+RECOMMENDATION 3 — BENCHMARK vs EGYPTIAN AVERAGE
+---------------------------------------------
+  Your average     : 88.5 kWh/month  (67.94 EGP)
+  Egyptian average : 250 kWh/month
+  Your position    : 35% of Egyptian average
+
+  EFFICIENT: Below Egyptian average. Well managed.
+
+PER-APPLIANCE MONTHLY AVERAGES vs EGYPTIAN BENCHMARKS
+---------------------------------------------
+  [!] FRIDGE                : 46.2 kWh/mo  (EG avg 30 kWh → you use 154%)
+  [+] WASHING MACHINE       : 1.4 kWh/mo  (EG avg 20 kWh → you use 7%)
+  [+] WATER HEATER          : 6.1 kWh/mo  (EG avg 60 kWh → you use 10%)
+  [+] AC                    : 34.8 kWh/mo  (EG avg 80 kWh → you use 44%)
+      AC is the dominant Egyptian summer load.
+      Greece and Egypt share the same AC season (Jun-Sep).
+
+POTENTIAL MONTHLY SAVINGS (EGP)
+---------------------------------------------
+  Action                                     kWh Save   EGP Save
+  -----------------------------------------------------------------
+  Raise AC setpoint from 20°C to 24°C              15     11.70
+  Use ceiling fans with AC (raise setpoint 3°C)        8      6.24
+  Reduce washing machine cycles by 2/week           4      3.12
+  Set water heater to on-demand timer               8      6.24
+  Insulate water heater storage tank                5      3.90
+  Raise fridge temperature by 2°C                   2      1.56
+  Eliminate standby power (all devices)             6      4.68
+  Replace bulbs with LED lighting                   4      3.12
+  -----------------------------------------------------------------
+  TOTAL (if all actions implemented)               52     39.11
+
+=================================================================
+  PROXY NOTE: PLEGMA (Greece) data is used as an Egyptian
+  household proxy due to shared Mediterranean climate,
+  same voltage standard, and similar AC usage patterns.
+  Predictions use zero-shot ML models trained on German
+  and UK household data — no Egyptian data used in training.
+=================================================================

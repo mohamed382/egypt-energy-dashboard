@@ -1,0 +1,2 @@
+appliance,houses_evaluated,zero_shot_w30,bias_corr_w30_eval,raw_eval_w30,bias_eval_w30,ft_eval_w30,ft_improved,ft_degraded
+FRIDGE,10,64.3,44.2,52.9,44.2,52.9,0,0

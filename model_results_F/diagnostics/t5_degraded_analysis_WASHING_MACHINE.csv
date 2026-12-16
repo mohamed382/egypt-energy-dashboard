@@ -1,0 +1,4 @@
+house,n_eval,w30_raw,w30_two,w30_bias,delta_w30,pct_over_corrected,pct_under_corrected,diagnosis
+REFIT_House_01,23,52.2,47.8,34.8,-4.4,47.8,4.3,Over-correction: 48% months predicted >130% actual
+REFIT_House_03,8,87.5,75.0,100.0,-12.5,0.0,25.0,Mixed errors — no dominant direction
+REFIT_House_16,11,81.8,54.5,63.6,-27.3,45.5,0.0,Over-correction: 45% months predicted >130% actual

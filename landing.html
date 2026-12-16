@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الطاقة المنزلية المصرية</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --emerald:      #103B31;
+  --emerald-mid:  #1B5E45;
+  --emerald-light:#2D8C62;
+  --yellow:       #FEDD2B;
+  --yellow-dark:  #D4AC0D;
+  --canvas:       #F4F7F6;
+  --canvas-card:  #FFFFFF;
+  --canvas-inset: #EBF0EE;
+  --border:       #D6E4DE;
+  --text-dark:    #0D241F;
+  --text-mid:     #3D5A52;
+  --text-light:   #7A9990;
+  --radius:       14px;
+  --shadow:       0 4px 24px rgba(16,59,49,0.10);
+  --shadow-lg:    0 8px 40px rgba(16,59,49,0.18);
+  --red:   #e74c3c;
+  --amber: #e67e22;
+  --green: #27ae60;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--canvas);
+  color: var(--text-dark);
+  direction: rtl;
+}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--emerald);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  padding: 0 2rem;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-logo {
+  width: 42px; height: 42px;
+  background: var(--yellow); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--emerald);
+  box-shadow: 0 2px 10px rgba(254,221,43,0.4);
+  flex-shrink: 0;
+}
+.nav-title {
+  font-size: 1.1rem; font-weight: 700; color: #fff; line-height: 1.2;
+}
+.nav-sub {
+  font-size: 0.65rem; color: var(--yellow); opacity: 0.85;
+  letter-spacing: 0.05em;margin-top: 5px;
+}
+.nav-links {
+  display: flex; gap: 0.25rem; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.80); text-decoration: none;
+  font-size: 0.82rem; font-weight: 600;
+  padding: 6px 14px; border-radius: 8px;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  background: rgba(254,221,43,0.15); color: var(--yellow);
+}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--emerald) 0%, #1a5c42 60%, #0a2a1f 100%);
+  padding: 6rem 2rem 5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(254,221,43,0.15); border: 1px solid rgba(254,221,43,0.4);
+  color: var(--yellow); font-size: 0.75rem; font-weight: 700;
+  padding: 5px 16px; border-radius: 20px; letter-spacing: 0.06em;
+  margin-bottom: 1.5rem;
+}
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900; color: #fff; line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.hero-title span { color: var(--yellow); }
+.hero-sub {
+  font-size: 1.1rem; color: rgba(255,255,255,0.75);
+  max-width: 640px; margin: 3rem auto 1.5rem; line-height: 1.8;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  margin-top: 3rem;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; padding: 1.25rem 2rem; min-width: 140px;
+}
+.hero-stat-num {
+  font-size: 2rem; font-weight: 900; color: var(--yellow);
+  font-family: 'JetBrains Mono', monospace; line-height: 1;
+}
+.hero-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+/* ── SECTION ─────────────────────────────────────────────── */
+.section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(16,59,49,0.08); color: var(--emerald);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem;
+  border: 1px solid rgba(16,59,49,0.15);
+}
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900; color: var(--emerald); margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+.section-desc {
+  font-size: 1rem; color: var(--text-mid); max-width: 640px; line-height: 1.85;
+  margin-bottom: 3rem;
+}
+
+/* ── HOW IT WORKS ────────────────────────────────────────── */
+#how { background: var(--canvas); }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 1.5rem; position: relative;
+}
+.step-card {
+  background: var(--canvas-card); border-radius: var(--radius);
+  padding: 2rem 1.5rem; box-shadow: var(--shadow);
+  border: 1px solid var(--border); position: relative;
+  text-align: center; transition: transform 0.2s;
+}
+.step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.step-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--yellow); color: var(--emerald);
+  font-size: 1.3rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  box-shadow: 0 4px 12px rgba(254,221,43,0.35);
+}
+.step-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+.step-title { font-size: 1rem; font-weight: 700; color: var(--emerald); margin-bottom: 0.5rem; }
+.step-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.75; }
+.step-arrow {
+  display: none;
+  position: absolute; left: -20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem; color: var(--yellow-dark);
+}
+
+/* ── DISAGGREGATION DEMO ─────────────────────────────────── */
+#disaggregation { background: #fff; }
+.dis-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center;
+}
+.dis-meter {
+  background: var(--emerald); border-radius: var(--radius);
+  padding: 2rem; text-align: center; color: white;
+}
+.dis-meter-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-bottom: 0.4rem; }
+.dis-meter-val {
+  font-size: 3.5rem; font-weight: 900; color: var(--yellow);
+  font-family: 'JetBrains Mono', monospace; line-height: 1;
+}
+.dis-meter-unit { font-size: 1rem; color: rgba(255,255,255,0.65); }
+.dis-meter-sub { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; }
+.dis-arrow-row {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: var(--yellow-dark); margin: 1.5rem 0;
+}
+.dis-appliances { display: grid; gap: 0.75rem; }
+.dis-ap-row {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--canvas); border-radius: 10px;
+  padding: 0.85rem 1.1rem; border: 1px solid var(--border);
+}
+.dis-ap-icon { font-size: 1.5rem; flex-shrink: 0; }
+.dis-ap-name { font-weight: 700; font-size: 0.88rem; color: var(--emerald); flex: 1; }
+.dis-ap-bar-wrap { flex: 2; }
+.dis-ap-bar-bg {
+  height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;
+}
+.dis-ap-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.dis-ap-kwh {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem; font-weight: 600; color: var(--emerald);
+  flex-shrink: 0; min-width: 60px; text-align: left;
+}
+.dis-ap-pct {
+  font-size: 0.72rem; color: var(--text-light); margin-top: 2px;
+}
+.dis-right-note {
+  background: rgba(254,221,43,0.08); border: 1px solid rgba(254,221,43,0.3);
+  border-radius: 10px; padding: 1rem 1.25rem; margin-top: 1rem;
+  font-size: 0.82rem; color: var(--text-mid); line-height: 1.7;
+}
+
+/* ── PREDICTION DEMO ─────────────────────────────────────── */
+#prediction { background: var(--canvas); }
+.pred-chart-wrap { position: relative; height: 320px; margin-bottom: 1.5rem; }
+.pred-legend {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  justify-content: center; margin-bottom: 2rem;
+}
+.pred-legend-item {
+  display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-mid);
+}
+.pred-legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.pred-accuracy-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem;
+}
+.pred-acc-card {
+  background: var(--canvas-card); border-radius: 12px;
+  padding: 1.25rem 1.5rem; border: 1px solid var(--border);
+  box-shadow: var(--shadow); text-align: center;
+}
+.pred-acc-ap { font-size: 1.5rem; margin-bottom: 4px; }
+.pred-acc-name { font-size: 0.78rem; font-weight: 700; color: var(--emerald); margin-bottom: 8px; }
+.pred-acc-bar-wrap { margin-bottom: 6px; }
+.pred-acc-bar-bg { height: 10px; background: var(--border); border-radius: 5px; overflow:hidden; }
+.pred-acc-bar-fill { height:100%; border-radius:5px; }
+.pred-acc-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem; font-weight: 700; color: var(--emerald);
+}
+.pred-acc-label { font-size: 0.7rem; color: var(--text-light); }
+
+/* ── BILL DEMO ───────────────────────────────────────────── */
+#bill { background: #fff; }
+.bill-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start;
+}
+.bill-card {
+  background: var(--canvas-card); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border); overflow: hidden;
+}
+.bill-header {
+  background: var(--emerald); padding: 1.25rem 1.5rem; color: white;
+  display: flex; align-items: center; gap: 12px;
+}
+.bill-header-icon { font-size: 1.5rem; }
+.bill-header-title { font-size: 1rem; font-weight: 700; }
+.bill-header-sub { font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+.bill-body { padding: 1.5rem; }
+.bill-total-row {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 1.25rem; padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--border);
+}
+.bill-total-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.8rem; font-weight: 700; color: var(--emerald); line-height: 1;
+}
+.bill-total-unit { font-size: 1rem; color: var(--text-mid); }
+.bill-total-label { font-size: 0.75rem; color: var(--text-light); margin-top: 2px; }
+.bill-rows { display: grid; gap: 0.6rem; }
+.bill-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--canvas);
+}
+.bill-row-icon { font-size: 1.1rem; flex-shrink: 0; }
+.bill-row-name { font-size: 0.82rem; font-weight: 600; color: var(--text-dark); flex: 1; }
+.bill-row-kwh { font-size: 0.75rem; color: var(--text-light); }
+.bill-row-cost {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem; font-weight: 700; color: var(--emerald);
+}
+.bill-tier-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 700; color: white;
+  margin-top: 1rem;
+}
+.bill-tip {
+  background: rgba(254,221,43,0.08); border-right: 3px solid var(--yellow-dark);
+  border-radius: 0 8px 8px 0; padding: 1rem 1.25rem;
+  font-size: 0.82rem; color: var(--text-mid); line-height: 1.75;
+  margin-top: 1rem;
+}
+.bill-months-chart { margin-top: 1.5rem; }
+.bill-month-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem;
+}
+.bill-month-name { font-size: 0.78rem; color: var(--text-mid); width: 40px; text-align: right; }
+.bill-month-bar-wrap { flex: 1; }
+.bill-month-bar-bg { height: 14px; background: var(--border); border-radius: 4px; overflow:hidden; }
+.bill-month-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+.bill-month-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; font-weight: 600; color: var(--emerald); width: 50px;
+}
+
+/* ── TEAM ────────────────────────────────────────────────── */
+#team { background: var(--canvas); }
+.team-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem;
+}
+.team-card {
+  background: var(--canvas-card); border-radius: var(--radius);
+  padding: 2rem 1.5rem; text-align: center;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: transform 0.2s;
+}
+.team-card:hover { transform: translateY(-3px); }
+.team-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--emerald); color: var(--yellow);
+  font-size: 1.8rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+}
+.team-name { font-size: 0.95rem; font-weight: 700; color: var(--emerald); margin-bottom: 4px; }
+.team-role { font-size: 0.78rem; color: var(--text-light); }
+.team-card.supervisor .team-avatar {
+  background: var(--yellow); color: var(--emerald);
+  width: 84px; height: 84px; font-size: 2rem;
+}
+.team-card.supervisor .team-name { font-size: 1.05rem; }
+.supervisor-label {
+  display: inline-block;
+  background: var(--emerald); color: var(--yellow);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+  padding: 3px 10px; border-radius: 20px; margin-bottom: 0.75rem;
+}
+.uni-badge {
+  margin-top: 3rem; text-align: center;
+  background: var(--canvas-card); border-radius: var(--radius);
+  padding: 1.75rem 2rem; box-shadow: var(--shadow);
+  border: 1px solid var(--border); max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.uni-badge-title { font-size: 1rem; font-weight: 700; color: var(--emerald); margin-bottom: 4px; }
+.uni-badge-sub { font-size: 0.82rem; color: var(--text-mid); }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  background: var(--emerald); color: rgba(255,255,255,0.6);
+  text-align: center; padding: 2rem;
+  font-size: 0.8rem; line-height: 1.8;
+}
+footer strong { color: var(--yellow); }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .dis-wrap   { grid-template-columns: 1fr; }
+  .bill-wrap  { grid-template-columns: 1fr; }
+  .nav-links  { display: none; }
+  .hero       { padding: 4rem 1.25rem 3rem; }
+  .section    { padding: 3.5rem 1.25rem; }
+  .hero-stats { gap: 1rem; }
+  .hero-stat  { padding: 1rem 1.25rem; min-width: 110px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ────────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">⚡</div>
+    <div>
+      <div class="nav-title">لوحة الطاقة المنزلية المصرية</div>
+      <div class="nav-sub">AI-Driven Power Usage Optimization</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how">كيف تعمل؟</a></li>
+    <li><a href="#disaggregation">التفصيل</a></li>
+    <li><a href="#prediction">التنبؤ</a></li>
+    <li><a href="#bill">الفاتورة</a></li>
+    <li><a href="#team">الفريق</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">مشروع تخرج · كلية الهندسة · جامعة سوهاج</div>
+  <h1 class="hero-title">
+    عارف كل جهاز في بيتك<br><span>بيستهلك قد إيه كهربا؟</span>
+  </h1>
+  <p class="hero-sub">
+    نظام ذكاء اصطناعي يحلل استهلاك منزلك الكهربائي جهازًا جهازًا，
+    يتنبأ بالفاتورة قبل ما تيجي، و يديك نصايح تخليك توفر فلوسك.
+  </p>
+  <!-- <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label">أجهزة مُحلَّلة</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">92%</div>
+      <div class="hero-stat-label">دقة التنبؤ للثلاجة</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">دول مُختبَر عليها</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">صفر</div>
+      <div class="hero-stat-label">أجهزة إضافية مطلوبة</div>
+    </div>
+  </div> -->
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────── -->
+<div id="how" style="background:var(--canvas);padding:5rem 2rem;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-tag">⚙️ كيف يشتغل النظام؟</div>
+  <h2 class="section-title">٤ خطوات بس</h2>
+  <p class="section-desc">
+    النظام مش محتاج أي أجهزة إضافية في بيتك. بس ملفات البيانات من العداد الذكي — والذكاء الاصطناعي يعمل الباقي.
+  </p>
+  <div class="steps-grid">
+
+    <div class="step-card">
+      <div class="step-num">١</div>
+      <div class="step-icon">🔌</div>
+      <div class="step-title">العداد الذكي يقيس الكل</div>
+      <div class="step-desc">
+        العداد الذكي يسجّل الاستهلاك الكلي للمنزل كل ١٠ ثواني.
+        مش بيفرق بين الثلاجة والغسالة — بيشوف الرقم الإجمالي بس.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">٢</div>
+      <div class="step-icon">🤖</div>
+      <div class="step-title">الذكاء الاصطناعي يفصّل</div>
+      <div class="step-desc">
+        النموذج يحلل الأنماط ويفصل استهلاك كل جهاز لوحده —
+        الثلاجة، الغسالة، السخان، التكييف — من غير ما تحط حاجة إضافية في بيتك.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">٣</div>
+      <div class="step-icon">📈</div>
+      <div class="step-title">يتنبأ بالأسبوع الجاي</div>
+      <div class="step-desc">
+        بناءً على الأنماط السابقة والطقس والموسم،
+        النظام يتنبأ بكمية الكهرباء اللي كل جهاز هيستهلكها الأسبوع الجاي.
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">٤</div>
+      <div class="step-icon">💰</div>
+      <div class="step-title">يحسب فاتورتك المصرية</div>
+      <div class="step-desc">
+        النظام يحسب التكلفة بالجنيه المصري على أساس شرائح التعريفة الكهربائية الرسمية،
+        ويحذرك لو قريب تعدي شريحة أعلى.
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ── DISAGGREGATION ─────────────────────────────────────── -->
+<div id="disaggregation" style="background:#fff;padding:5rem 2rem;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-tag">🔍 التفصيل الذكي</div>
+  <h2 class="section-title">من رقم واحد لصورة كاملة</h2>
+  <p class="section-desc">
+    العداد بيقول إن البيت استهلك <strong>٨٧ كيلوواط/ساعة</strong> في يناير.
+    الذكاء الاصطناعي يفصّل ده ويقولك كل جهاز اخد منه إيه.
+  </p>
+
+  <div class="dis-wrap">
+    <!-- Left: meter reading -->
+    <div>
+      <div class="dis-meter">
+        <div class="dis-meter-label">إجمالي استهلاك يناير</div>
+        <div class="dis-meter-val">87.4</div>
+        <div class="dis-meter-unit">كيلوواط/ساعة</div>
+        <div class="dis-meter-sub">قراءة العداد الذكي — رقم واحد فقط</div>
+      </div>
+      <div class="dis-arrow-row" style="margin:1.5rem 0">
+        <span style="font-size:1rem;color:var(--text-light);margin-left:0.5rem">الذكاء الاصطناعي يفصّل</span>
+        ⬇️
+      </div>
+      <div class="dis-appliances">
+
+        <div class="dis-ap-row">
+          <div class="dis-ap-icon">🧊</div>
+          <div>
+            <div class="dis-ap-name">الثلاجة</div>
+            <div class="dis-ap-pct">%٣٢ من الإجمالي</div>
+          </div>
+          <div class="dis-ap-bar-wrap">
+            <div class="dis-ap-bar-bg">
+              <div class="dis-ap-bar-fill" style="width:32%;background:#3498db"></div>
+            </div>
+          </div>
+          <div class="dis-ap-kwh">٢٨ كيلو</div>
+        </div>
+
+        <div class="dis-ap-row">
+          <div class="dis-ap-icon">🫧</div>
+          <div>
+            <div class="dis-ap-name">الغسالة</div>
+            <div class="dis-ap-pct">%١٩ من الإجمالي</div>
+          </div>
+          <div class="dis-ap-bar-wrap">
+            <div class="dis-ap-bar-bg">
+              <div class="dis-ap-bar-fill" style="width:19%;background:#e67e22"></div>
+            </div>
+          </div>
+          <div class="dis-ap-kwh">١٧ كيلو</div>
+        </div>
+
+        <div class="dis-ap-row">
+          <div class="dis-ap-icon">🚿</div>
+          <div>
+            <div class="dis-ap-name">السخان</div>
+            <div class="dis-ap-pct">%٢٦ من الإجمالي</div>
+          </div>
+          <div class="dis-ap-bar-wrap">
+            <div class="dis-ap-bar-bg">
+              <div class="dis-ap-bar-fill" style="width:26%;background:#e74c3c"></div>
+            </div>
+          </div>
+          <div class="dis-ap-kwh">٢٣ كيلو</div>
+        </div>
+
+        <div class="dis-ap-row">
+          <div class="dis-ap-icon">❄️</div>
+          <div>
+            <div class="dis-ap-name">التكييف</div>
+            <div class="dis-ap-pct">%٠ في الشتاء</div>
+          </div>
+          <div class="dis-ap-bar-wrap">
+            <div class="dis-ap-bar-bg">
+              <div class="dis-ap-bar-fill" style="width:0%;background:#2ecc71"></div>
+            </div>
+          </div>
+          <div class="dis-ap-kwh">٠ كيلو</div>
+        </div>
+
+        <div class="dis-ap-row" style="background:rgba(254,221,43,0.08);border-color:rgba(254,221,43,0.3)">
+          <div class="dis-ap-icon">⚡</div>
+          <div>
+            <div class="dis-ap-name" style="color:var(--text-mid)">أجهزة أخرى</div>
+            <div class="dis-ap-pct">%٢٢ من الإجمالي</div>
+          </div>
+          <div class="dis-ap-bar-wrap">
+            <div class="dis-ap-bar-bg">
+              <div class="dis-ap-bar-fill" style="width:22%;background:#95a5a6"></div>
+            </div>
+          </div>
+          <div class="dis-ap-kwh">١٩ كيلو</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right: donut chart + note -->
+    <div>
+      <div style="position:relative;height:300px;margin-bottom:1.5rem">
+        <canvas id="donut-chart"></canvas>
+      </div>
+      <div class="dis-right-note">
+        💡 <strong>مثال توضيحي:</strong>
+        في يناير، السخان بياخد ربع الفاتورة بسبب البرد.
+        في يوليو، التكييف ممكن ياخد أكتر من نص الاستهلاك الكلي.
+        النظام يتكيف مع كل موسم تلقائيًا.
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── PREDICTION ─────────────────────────────────────────── -->
+<div id="prediction" style="background:var(--canvas);padding:5rem 2rem;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-tag">📊 التنبؤ الأسبوعي</div>
+  <h2 class="section-title">الذكاء الاصطناعي شايف قدام</h2>
+  <p class="section-desc">
+    النظام يتنبأ باستهلاك كل جهاز أسبوعًا بأسبوع طوال السنة.
+    المثال التالي يوضح التنبؤ مقابل الاستهلاك الفعلي لمنزل في القاهرة.
+  </p>
+
+  <div style="background:var(--canvas-card);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:2rem">
+    <div style="font-size:0.82rem;font-weight:700;color:var(--emerald);margin-bottom:1rem">
+      الثلاجة — استهلاك أسبوعي · كيلوواط/ساعة
+    </div>
+    <div class="pred-chart-wrap">
+      <canvas id="pred-chart"></canvas>
+    </div>
+    <div class="pred-legend">
+      <div class="pred-legend-item">
+        <div class="pred-legend-dot" style="background:#3498db"></div>
+        الاستهلاك الفعلي
+      </div>
+      <div class="pred-legend-item">
+        <div class="pred-legend-dot" style="background:#e74c3c;border:2px dashed #e74c3c;background:transparent;width:18px;height:3px;border-radius:0"></div>
+        تنبؤ النموذج
+      </div>
+    </div>
+  </div>
+
+  <div class="pred-accuracy-row">
+    <div class="pred-acc-card">
+      <div class="pred-acc-ap">🧊</div>
+      <div class="pred-acc-name">الثلاجة</div>
+      <div class="pred-acc-bar-wrap">
+        <div class="pred-acc-bar-bg">
+          <div class="pred-acc-bar-fill" style="width:92%;background:#3498db"></div>
+        </div>
+      </div>
+      <div class="pred-acc-val">92%</div>
+      <div class="pred-acc-label">دقة التنبؤ الأسبوعي</div>
+    </div>
+    <div class="pred-acc-card">
+      <div class="pred-acc-ap">🫧</div>
+      <div class="pred-acc-name">الغسالة</div>
+      <div class="pred-acc-bar-wrap">
+        <div class="pred-acc-bar-bg">
+          <div class="pred-acc-bar-fill" style="width:86%;background:#e67e22"></div>
+        </div>
+      </div>
+      <div class="pred-acc-val">86%</div>
+      <div class="pred-acc-label">دقة التنبؤ الأسبوعي</div>
+    </div>
+    <div class="pred-acc-card">
+      <div class="pred-acc-ap">🚿</div>
+      <div class="pred-acc-name">السخان</div>
+      <div class="pred-acc-bar-wrap">
+        <div class="pred-acc-bar-bg">
+          <div class="pred-acc-bar-fill" style="width:96%;background:#e74c3c"></div>
+        </div>
+      </div>
+      <div class="pred-acc-val">96%</div>
+      <div class="pred-acc-label">دقة التنبؤ الأسبوعي</div>
+    </div>
+    <div class="pred-acc-card">
+      <div class="pred-acc-ap">❄️</div>
+      <div class="pred-acc-name">التكييف</div>
+      <div class="pred-acc-bar-wrap">
+        <div class="pred-acc-bar-bg">
+          <div class="pred-acc-bar-fill" style="width:59%;background:#2ecc71"></div>
+        </div>
+      </div>
+      <div class="pred-acc-val">59%</div>
+      <div class="pred-acc-label">دقة التنبؤ الأسبوعي</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ── BILL ───────────────────────────────────────────────── -->
+<div id="bill" style="background:#fff;padding:5rem 2rem;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-tag">💰 تقدير الفاتورة</div>
+  <h2 class="section-title">فاتورتك قبل ما تيجي</h2>
+  <p class="section-desc">
+    النظام يحسب الفاتورة بالجنيه المصري بناءً على شرائح التعريفة الكهربائية الرسمية،
+    ويوضح إيه الأجهزة اللي بتاكل معظم فلوسك.
+  </p>
+
+  <div class="bill-wrap">
+
+    <!-- Bill card -->
+    <div class="bill-card">
+      <div class="bill-header">
+        <div class="bill-header-icon">🧾</div>
+        <div>
+          <div class="bill-header-title">تقدير فاتورة يوليو ٢٠٢٤</div>
+          <div class="bill-header-sub">منزل القاهرة — مثال توضيحي</div>
+        </div>
+      </div>
+      <div class="bill-body">
+        <div class="bill-total-row">
+          <div>
+            <div class="bill-total-val">٢٨٦</div>
+            <div class="bill-total-label">جنيه مصري هذا الشهر</div>
+          </div>
+          <div class="bill-total-unit">جنيه</div>
+        </div>
+        <div class="bill-rows">
+          <div class="bill-row">
+            <div class="bill-row-icon">❄️</div>
+            <div>
+              <div class="bill-row-name">التكييف</div>
+              <div class="bill-row-kwh">٨٥ كيلوواط/ساعة</div>
+            </div>
+            <div class="bill-row-cost">١٤٠ ج</div>
+          </div>
+          <div class="bill-row">
+            <div class="bill-row-icon">🧊</div>
+            <div>
+              <div class="bill-row-name">الثلاجة</div>
+              <div class="bill-row-kwh">٣٠ كيلوواط/ساعة</div>
+            </div>
+            <div class="bill-row-cost">٤٩ ج</div>
+          </div>
+          <div class="bill-row">
+            <div class="bill-row-icon">🫧</div>
+            <div>
+              <div class="bill-row-name">الغسالة</div>
+              <div class="bill-row-kwh">١٨ كيلوواط/ساعة</div>
+            </div>
+            <div class="bill-row-cost">٣٠ ج</div>
+          </div>
+          <div class="bill-row">
+            <div class="bill-row-icon">🚿</div>
+            <div>
+              <div class="bill-row-name">السخان</div>
+              <div class="bill-row-kwh">٤ كيلوواط/ساعة</div>
+            </div>
+            <div class="bill-row-cost">٦ ج</div>
+          </div>
+          <div class="bill-row" style="background:rgba(254,221,43,0.08)">
+            <div class="bill-row-icon">⚡</div>
+            <div>
+              <div class="bill-row-name" style="color:var(--text-mid)">أجهزة أخرى</div>
+              <div class="bill-row-kwh">٣٧ كيلوواط/ساعة</div>
+            </div>
+            <div class="bill-row-cost">٦١ ج</div>
+          </div>
+        </div>
+        <div>
+          <span class="bill-tier-badge" style="background:#f39c12">
+            📊 الشريحة الثالثة — ٩٥ مليم/كيلوواط
+          </span>
+        </div>
+        <div class="bill-tip">
+          ⚠️ <strong>تحذير النظام:</strong>
+          أنت على بُعد ٣٦ كيلوواط من الشريحة الرابعة (١٥٥ مليم/كيلوواط).
+          لو التكييف فضل شغّال ساعتين زيادة كل يوم، هتعدي الشريحة وفاتورتك هتزيد بـ ٤٠ جنيه تقريبًا.
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly breakdown -->
+    <div>
+      <div style="font-size:0.9rem;font-weight:700;color:var(--emerald);margin-bottom:1.25rem">
+        إجمالي الفاتورة الشهرية على مدار السنة
+      </div>
+      <div class="bill-months-chart">
+        <div class="bill-month-row">
+          <div class="bill-month-name">يناير</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:38%;background:#3498db"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">١١٠ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">فبراير</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:36%;background:#3498db"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">١٠٤ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">مارس</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:30%;background:#27ae60"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">٨٦ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">أبريل</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:28%;background:#27ae60"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">٨٠ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">مايو</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:42%;background:#f39c12"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">١٢٢ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">يونيو</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:72%;background:#e67e22"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">٢٠٨ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">يوليو</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:99%;background:#e74c3c"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">٢٨٦ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">أغسطس</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:95%;background:#e74c3c"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">٢٧٤ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">سبتمبر</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:60%;background:#e67e22"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">١٧٢ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">أكتوبر</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:32%;background:#27ae60"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">٩٢ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">نوفمبر</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:36%;background:#3498db"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">١٠٢ ج</div>
+        </div>
+        <div class="bill-month-row">
+          <div class="bill-month-name">ديسمبر</div>
+          <div class="bill-month-bar-wrap">
+            <div class="bill-month-bar-bg">
+              <div class="bill-month-bar-fill" style="width:40%;background:#3498db"></div>
+            </div>
+          </div>
+          <div class="bill-month-val">١١٦ ج</div>
+        </div>
+      </div>
+      <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:rgba(16,59,49,0.05);border-radius:10px;font-size:0.82rem;color:var(--text-mid);line-height:1.75">
+        📅 إجمالي سنوي تقديري: <strong style="color:var(--emerald)">١٧٥٢ جنيه</strong>
+        — ذروة الاستهلاك في يوليو بسبب التكييف،
+        وأقل استهلاك في أبريل قبل موسم الصيف.
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ── TEAM ───────────────────────────────────────────────── -->
+<div id="team" style="background:var(--canvas);padding:5rem 2rem;">
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="section-tag">👨‍🎓 فريق العمل</div>
+  <h2 class="section-title">من صنع هذا النظام؟</h2>
+  <p class="section-desc">
+    مشروع تخرج لفريق من طلاب قسم علوم الحاسب والذكاء الاصطناعي
+    بكلية الهندسة، جامعة سوهاج — العام الدراسي ٢٠٢٥–٢٠٢٦.
+  </p>
+
+  <div class="team-grid">
+
+    <div class="team-card supervisor">
+      <div class="supervisor-label">المشرف العلمي</div>
+      <div class="team-avatar">د</div>
+      <div class="team-name">Dr. Hesham Hamed Amin</div>
+      <div class="team-role">أستاذ مساعد — قسم علوم الحاسب والذكاء الاصطناعي</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">م</div>
+      <div class="team-name">Mohamed Ibrahim Mohamed</div>
+      <div class="team-role">طالب هندسة — قسم الحاسب والذكاء الاصطناعي</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">أ</div>
+      <div class="team-name">Ahmed Hossam Eldin</div>
+      <div class="team-role">طالب هندسة — قسم الحاسب والذكاء الاصطناعي</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">س</div>
+      <div class="team-name">Sandy Alaa Ayad</div>
+      <div class="team-role">طالبة هندسة — قسم الحاسب والذكاء الاصطناعي</div>
+    </div>
+
+  </div>
+
+  <div class="uni-badge" style="margin-top:3rem">
+    <div style="font-size:2rem;margin-bottom:0.5rem">🎓</div>
+    <div class="uni-badge-title">كلية الهندسة — جامعة سوهاج</div>
+    <div class="uni-badge-sub">قسم علوم الحاسب والذكاء الاصطناعي · العام الدراسي ٢٠٢٥–٢٠٢٦</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer>
+  <div style="font-size:1.5rem;margin-bottom:0.5rem">⚡</div>
+  <strong>لوحة الطاقة المنزلية المصرية</strong><br>
+  مشروع تخرج · كلية الهندسة · جامعة سوهاج · ٢٠٢٥–٢٠٢٦<br>
+  <span style="font-size:0.75rem;opacity:0.6;margin-top:0.5rem;display:block">
+    الأرقام الواردة في هذه الصفحة أمثلة توضيحية فقط وليست بيانات حقيقية
+  </span>
+</footer>
+
+<!-- ── CHARTS ──────────────────────────────────────────────── -->
+<script>
+// Donut chart
+new Chart(document.getElementById("donut-chart").getContext("2d"), {
+  type: "doughnut",
+  data: {
+    labels: ["الثلاجة","الغسالة","السخان","التكييف","أخرى"],
+    datasets: [{
+      data: [28, 17, 23, 0, 19],
+      backgroundColor: ["#3498db","#e67e22","#e74c3c","#2ecc71","#95a5a6"],
+      borderWidth: 3, borderColor: "#fff"
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: "bottom", labels: { font: { family: "Cairo", size: 12 }, padding: 16 } },
+      tooltip: { callbacks: { label: function(ctx) { return " " + ctx.label + ": " + ctx.parsed + " كيلو (" + Math.round(ctx.parsed/87.4*100) + "%)"; } } }
+    },
+    cutout: "65%"
+  }
+});
+
+// Prediction chart — fridge weekly actual vs predicted
+var weeks = ["أ١","أ٢","أ٣","أ٤","ف١","ف٢","ف٣","ف٤","م١","م٢","م٣","م٤","إ١","إ٢","إ٣","إ٤","ما١","ما٢","ما٣","ما٤","يو١","يو٢","يو٣","يو٤","يل١","يل٢","يل٣","يل٤","أغ١","أغ٢","أغ٣","أغ٤","س١","س٢","س٣","س٤","أك١","أك٢","أك٣","أك٤","ن١","ن٢","ن٣","ن٤","د١","د٢","د٣","د٤"];
+var actual =    [6.8,7.1,6.9,7.0, 6.7,6.9,7.2,6.8, 6.5,6.8,7.0,6.6, 6.4,6.7,6.5,6.8, 6.9,7.1,7.3,7.0, 7.4,7.6,7.5,7.8, 7.9,8.1,8.0,8.2, 8.1,7.9,8.3,8.0, 7.6,7.4,7.5,7.3, 6.9,7.0,6.8,7.1, 6.8,7.0,7.2,6.9, 7.0,7.2,7.1,7.3];
+var predicted = [6.9,7.0,7.0,7.1, 6.8,7.0,7.1,6.9, 6.6,6.7,6.9,6.7, 6.5,6.6,6.6,6.7, 7.0,7.0,7.2,7.1, 7.3,7.5,7.6,7.7, 7.8,8.0,8.1,8.1, 8.0,8.0,8.2,8.1, 7.5,7.5,7.4,7.4, 7.0,7.0,6.9,7.0, 6.9,7.0,7.1,7.0, 7.1,7.1,7.2,7.2];
+
+new Chart(document.getElementById("pred-chart").getContext("2d"), {
+  type: "line",
+  data: {
+    labels: weeks,
+    datasets: [
+      { label: "فعلي", data: actual,
+        borderColor: "#3498db", backgroundColor: "rgba(52,152,219,0.08)",
+        borderWidth: 2, pointRadius: 2, fill: true, tension: 0.3 },
+      { label: "متنبأ", data: predicted,
+        borderColor: "#e74c3c", backgroundColor: "transparent",
+        borderWidth: 2, borderDash: [6,4], pointRadius: 0, fill: false, tension: 0.3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { mode: "index", intersect: false,
+        callbacks: { label: function(ctx) { return ctx.dataset.label + ": " + ctx.parsed.y.toFixed(1) + " كيلو"; } } }
+    },
+    scales: {
+      x: { ticks: { maxRotation: 45, font: { size: 9 }, callback: function(v,i){ return i%4===0 ? this.getLabelForValue(v) : ""; } },
+           grid: { color: "rgba(0,0,0,0.04)" } },
+      y: { title: { display: true, text: "كيلوواط/ساعة", font: { family: "Cairo", size: 10 } },
+           grid: { color: "rgba(0,0,0,0.06)" }, min: 5, max: 10 }
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+=================================================================
+  POWER USAGE OPTIMIZATION REPORT
+  Household: UKDALE_Building1 (Simulated Egyptian Household)
+  Generated: 2026-06-20
+=================================================================
+
+CONSUMPTION OVERVIEW
+----------------------------------------
+  Average monthly consumption : 52.9 kWh
+  Average monthly cost        : 36.55 EGP
+  Peak month consumption      : 79.6 kWh
+  Lowest month consumption    : 12.5 kWh
+  Current tier                : Tier 2
+51-100 kWh
+  Marginal rate               : 78 piasters/kWh
+
+RECOMMENDATION 1 — TIER MANAGEMENT
+----------------------------------------
+  ✓ SAFE: You have 47.1 kWh (47%) headroom
+    before the next tier boundary (100 kWh).
+    Your current consumption is well within your tier.
+
+RECOMMENDATION 2 — SEASONAL PLANNING
+----------------------------------------
+  Summer average (Jun-Sep): 48.7 kWh  →  33.44 EGP/month
+  Winter average (Dec-Mar): 58.2 kWh  →  40.49 EGP/month
+  Seasonal difference      : -9.5 kWh/month
+
+  ✓ LOW SEASONAL VARIATION: Your consumption is
+    relatively stable year-round. Good energy habits.
+
+RECOMMENDATION 3 — BENCHMARK vs EGYPTIAN AVERAGE
+----------------------------------------
+  Typical Egyptian household (200-400 kWh/month):
+
+  Your average        : 52.9 kWh/month
+  Egyptian average    : 200.0 kWh/month
+  Your relative usage : 26% of Egyptian average
+
+  ✓ EFFICIENT: Your consumption is below the Egyptian
+    household average. You are a low-consumption household.
+
+PER-APPLIANCE MONTHLY AVERAGES
+----------------------------------------
+  ✓ FRIDGE                : 23.9 kWh/month  (EG avg: 30 kWh, you use 80%)
+  ✓ WASHING MACHINE       : 16.7 kWh/month  (EG avg: 20 kWh, you use 83%)
+  ✓ WATER HEATER          : 12.3 kWh/month  (EG avg: 60 kWh, you use 20%)
+
+POTENTIAL MONTHLY SAVINGS ACTIONS
+----------------------------------------
+  Action                              Est. Saving     EGP/month
+  ------------------------------------------------------------
+  Reduce washing machine cycles by 2/week: -4 kWh  2.91 EGP
+  Raise fridge temperature by 2°C       : -2 kWh  1.55 EGP
+  Set water heater timer (on-demand only): -8 kWh  5.63 EGP
+  Insulate water heater tank            : -5 kWh  3.59 EGP
+  Run appliances off-peak (9pm-6am)     : behavior  timing benefit
+
+=================================================================
+  NOTE: This analysis treats UK-DALE consumption patterns as a
+  proxy for Egyptian household behavior. Actual Egyptian consumption
+  patterns differ due to climate (35-45°C summer), appliance age,
+  and household size. Recommendations are indicative and should be
+  validated against actual smart meter readings.
+=================================================================

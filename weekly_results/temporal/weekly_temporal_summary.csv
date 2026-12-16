@@ -1,0 +1,5 @@
+appliance,best_datasets,algorithm,train_w30,test_w30,test_med_mape
+FRIDGE,DEDDIAG+UKDALE,MLP,91.0,97.7,6.0
+WASHING_MACHINE,DEDDIAG,TwoStage-LGBM,98.3,84.5,16.8
+WATER_HEATER,PLEGMA,TwoStage-LGBM,97.9,97.9,7.2
+AC,PLEGMA,LightGBM,98.9,58.9,30.5

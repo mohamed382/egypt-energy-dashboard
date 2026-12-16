@@ -1,0 +1,14 @@
+feature,importance,std
+gen_pred,374.88,29.66
+bias_corrected_pred,313.06,37.12
+month,307.44,25.02
+house_mean_actual,60.19,21.33
+calib_trend_slope,58.56,11.67
+house_mean_resid,45.44,7.11
+house_mean_pred,45.12,15.43
+house_cv,39.88,17.7
+is_winter,38.62,8.8
+house_std_actual,36.44,12.52
+house_std_resid,30.94,12.1
+is_summer,28.94,6.9
+house_bias_ratio,20.5,7.31

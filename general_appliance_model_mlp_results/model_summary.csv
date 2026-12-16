@@ -1,0 +1,5 @@
+appliance,n_train,n_test,mae_kwh,rmse_kwh,mean_mape_pct,median_mape_pct,within_30_pct
+AC,195,47,9.4089,23.4086,77.9,46.1,28.6
+FRIDGE,370,96,2.2374,3.7533,24.8,13.6,84.8
+WASHING_MACHINE,302,75,1.935,3.252,40.8,30.1,49.1
+WATER_HEATER,176,39,4.2616,6.5715,35.3,23.1,60.6

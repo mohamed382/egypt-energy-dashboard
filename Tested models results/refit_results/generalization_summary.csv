@@ -1,0 +1,3 @@
+appliance,n_refit_houses,n_refit_months,mae_kwh,rmse_kwh,mean_mape_pct,median_mape_pct,within_30_pct,plegma_w30_pct
+FRIDGE,15,363,5.0154,8.3889,41.6,24.2,61.1,80.6
+WASHING_MACHINE,16,382,3.2294,5.218,69.4,40.9,37.0,61.1

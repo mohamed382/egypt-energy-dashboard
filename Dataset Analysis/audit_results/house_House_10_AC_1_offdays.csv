@@ -1,0 +1,17 @@
+streak_start,streak_end,days_off,season,day_type,month
+2023-04-23,2023-04-25,3,Spring,Weekend,2023-04
+2023-04-27,2023-05-07,11,Spring,Weekday,2023-04
+2023-05-09,2023-05-20,12,Spring,Weekday,2023-05
+2023-05-22,2023-05-24,3,Spring,Weekday,2023-05
+2023-05-26,2023-06-26,32,Spring,Weekday,2023-05
+2023-07-07,2023-07-07,1,Summer,Weekday,2023-07
+2023-07-21,2023-07-25,5,Summer,Weekday,2023-07
+2023-07-28,2023-07-28,1,Summer,Weekday,2023-07
+2023-07-30,2023-08-20,22,Summer,Weekend,2023-07
+2023-08-26,2023-08-27,2,Summer,Weekend,2023-08
+2023-08-30,2023-08-30,1,Summer,Weekday,2023-08
+2023-09-04,2023-09-16,13,Autumn,Weekday,2023-09
+2023-09-19,2023-09-19,1,Autumn,Weekday,2023-09
+2023-09-22,2023-09-22,1,Autumn,Weekday,2023-09
+2023-09-25,2023-09-28,4,Autumn,Weekday,2023-09
+2023-09-30,2023-09-30,1,Autumn,Weekend,2023-09

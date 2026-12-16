@@ -1,0 +1,3 @@
+appliance,train_datasets,refit_houses,refit_months,outliers_excluded,refit_w30,refit_mae,refit_med_mape,refit_rmse
+FRIDGE,"['PLEGMA', 'UKDALE']",10,224,5,48.2,6.118,28.8,10.183
+WASHING_MACHINE,['DEDDIAG'],16,382,0,45.3,2.35,31.2,4.231

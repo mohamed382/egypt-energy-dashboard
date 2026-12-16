@@ -1,0 +1,6 @@
+building_id,yearmonth,weeks_in_month,total_kwh,total_cost_egp,tariff_tier,headroom_kwh,tier_risk,FRIDGE_kwh,WASHING_MACHINE_kwh
+UKDALE_Building2,2013-05,2,15.95,10.85,Tier 1 0-50 kWh,34.0,LOW,12.13,3.82
+UKDALE_Building2,2013-06,4,35.01,23.81,Tier 1 0-50 kWh,15.0,LOW,27.73,7.28
+UKDALE_Building2,2013-07,5,54.29,37.25,Tier 2 51-100 kWh,45.7,LOW,44.38,9.91
+UKDALE_Building2,2013-08,4,13.65,9.29,Tier 1 0-50 kWh,36.3,LOW,11.05,2.6
+UKDALE_Building2,2013-09,5,38.96,26.5,Tier 1 0-50 kWh,11.0,LOW,30.72,8.25

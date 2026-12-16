@@ -1,0 +1,5 @@
+appliance,hidden_dims,dropout,n_train,n_test,mae_kwh,rmse_kwh,mean_mape_pct,median_mape_pct,within_30_pct
+AC,"[128, 64, 32]",0.2,195,47,9.6059,24.238,83.2,46.5,25.7
+FRIDGE,"[128, 64, 32]",0.3,338,80,2.4349,3.9355,20.7,12.9,80.3
+WASHING_MACHINE,"[256, 128, 64]",0.2,302,75,1.6549,2.7416,34.9,25.7,58.1
+WATER_HEATER,"[64, 32]",0.2,176,39,4.6314,8.0454,32.4,20.8,60.6

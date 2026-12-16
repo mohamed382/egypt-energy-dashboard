@@ -1,0 +1,8 @@
+building_id,yearmonth,weeks_in_month,total_kwh,total_cost_egp,tariff_tier,headroom_kwh,tier_risk,WATER_HEATER_kwh
+UKDALE_Building4,2013-03,3,29.69,20.19,Tier 1 0-50 kWh,20.3,LOW,29.69
+UKDALE_Building4,2013-04,5,28.71,19.52,Tier 1 0-50 kWh,21.3,LOW,28.71
+UKDALE_Building4,2013-05,4,20.88,14.2,Tier 1 0-50 kWh,29.1,LOW,20.88
+UKDALE_Building4,2013-06,4,11.76,7.99,Tier 1 0-50 kWh,38.2,LOW,11.76
+UKDALE_Building4,2013-07,5,0.54,0.37,Tier 1 0-50 kWh,49.5,LOW,0.54
+UKDALE_Building4,2013-08,4,4.88,3.32,Tier 1 0-50 kWh,45.1,LOW,4.88
+UKDALE_Building4,2013-09,4,16.08,10.94,Tier 1 0-50 kWh,33.9,LOW,16.08
