@@ -6,25 +6,13 @@ This is an extra research experiment in the graduation project (book sections 4.
 
 The model is the variational autoencoder (VAE) from Langevin et al. (2021), trained on the UK-DALE dataset for two appliances: the fridge and the washing machine.
 
-## Results
+## Highlights
 
-Each model was tested on a house it was not trained on.
+- Detects about **80% of the time** the fridge or washing machine is running, in a house the model never saw in training.
+- Needs only the main meter: no sensor on each appliance.
+- Brings the original 2021 research code up to date with current TensorFlow.
 
-| | Fridge | Washing machine |
-|---|---|---|
-| Training houses | 2 and 5 | 1 (15% of it) and 5 |
-| Test house | 1 (first 20% of its recordings) | 2 |
-| Runs | 8 | 1 |
-| Recall | 0.803 | 0.801 |
-| Precision | 0.478 | 0.488 |
-| F1 | 0.599 | 0.606 |
-| Mean absolute error | 38.8 W | 54.3 W |
-| Error in total energy (SAE) | 59% | 61% |
-| Energy accuracy (1 − SAE/2) | 0.705 | 0.693 |
-
-Fridge figures are the average of the 8 runs. Sources: [fridge](results/Fridge/results_summary.json), [washing machine](results/WashingMachine/results_summary.json).
-
-The models catch about 80% of the time an appliance is on, but about half of their "on" readings are wrong. The energy estimates are not accurate enough for billing. For the washing machine, the original paper reports an F1 of 0.886 and an error of 6.4 W, averaged over 10 runs.
+This is an early experiment: about half of its "on" readings are false alarms, and its energy estimates are not ready for billing. Full scores: [fridge](results/Fridge/results_summary.json), [washing machine](results/WashingMachine/results_summary.json).
 
 ![Washing machine: main meter, measured and predicted power, and error](results/WashingMachine/WashingMachine_House2_48h_prediction_plot.png)
 
