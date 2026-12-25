@@ -98,6 +98,7 @@ The dashboard uses the models from the Plegma row for the fridge and washing mac
 |---|---|
 | `demo_app/` | The dashboard (latest version) |
 | `energy_app/` | The previous version of the dashboard |
+| [`nilm/`](nilm/README.md) | Extra experiment: estimates fridge and washing machine use from the main meter alone. Separate from the dashboard, and under its own licence (GPL v3) |
 | `landing.html`, `pitch_for_project.html` | Project pages in Arabic |
 | `weekly_preprocessing_*.py` | Turn the raw datasets into weekly data |
 | `weekly_model_houses.py`, `weekly_lodo_eval.py` | Train and test the models the dashboard uses |

@@ -1,0 +1,8 @@
+# Raw and preprocessed UK-DALE data (download it yourself, see README)
+Data/
+# Training runs and checkpoints
+NILM_Disag_*/
+*.weights.h5
+*.npy
+__pycache__/
+.ipynb_checkpoints/
