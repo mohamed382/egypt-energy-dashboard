@@ -11,6 +11,14 @@ Graduation project, Faculty of Engineering, Sohag University, 2025–2026.
 - Calculates the monthly bill and tariff tier, and flags months close to the next tier.
 - Shows charts and a month-by-month table.
 
+## Research extra: one meter instead of many
+
+The dashboard needs a reading for each appliance. We also tested a way around that: a deep learning model (VAE) that estimates an appliance's use from the main meter alone, known as NILM.
+
+It detects about **80% of the time** the fridge or washing machine is running, in a house it never saw in training. It is an early experiment with many false alarms, so it isn't connected to the dashboard yet.
+
+[See the NILM experiment →](nilm/README.md)
+
 ## Run the dashboard
 
 You need Python 3.11 (check with `python --version`). The commands below are for Windows PowerShell.
