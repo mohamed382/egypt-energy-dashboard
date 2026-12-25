@@ -1,0 +1,9 @@
+# VAE-NILM — updated requirements for Python 3.10 / Google Colab (2024+)
+tensorflow>=2.12.0
+numpy>=1.23.0
+pandas>=1.5.0
+matplotlib>=3.6.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+dtw-python>=1.3.0
+h5py>=3.8.0
